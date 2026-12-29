@@ -1,0 +1,16 @@
+{
+  "name": "Central de Foco & Hábitos",
+  "short_name": "Foco & Hábitos",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EFE9DD",
+  "theme_color": "#EFE9DD",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

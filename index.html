@@ -1,0 +1,2800 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Retrô • Hábitos & Estudos</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <meta id="metaThemeColor" name="theme-color" content="#EFE9DD">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+
+        :root,
+        [data-theme="light"] {
+            --bg-desk: #EFE9DD;
+            --desk-dot: rgba(120, 108, 94, 0.14);
+            --surface-cream: #FBF8F1;
+            --surface-soft: #F3EFE3;
+            --surface-well: #E8E0D1;
+            --surface-input: #FFFDF8;
+            --surface-row-hover: rgba(243, 239, 227, 0.75);
+            --surface-active-row: #FFF5F2;
+            --surface-cell-empty: #FFFDF8;
+
+            --chassis-bg: #F9DE7B;
+            --chassis-border: #E2C35A;
+            --chassis-edge: #D1B247;
+            --chassis-ink: #2E2925;
+
+            --lcd-bg: #F3EFE3;
+            --lcd-border: #D6CBB6;
+            --lcd-shadow: rgba(46, 41, 37, 0.08);
+
+            --border-warm: #D5CBB8;
+            --border-subtle: #E5DCCB;
+            --border-dark: #BBAE97;
+
+            --ink-main: #2E2925;
+            --ink-muted: #6E655B;
+            --ink-soft: #968B7E;
+            --ink-inverse: #FFFDF9;
+
+            --key-top: #FFFDF8;
+            --key-bottom: #F4EFE4;
+            --key-hover-top: #FFFFFF;
+            --key-hover-bottom: #F7F2E8;
+            --key-border: #D3C9B6;
+            --key-edge: #BFB39C;
+            --key-gloss: #FFFFFF;
+            --key-shadow: rgba(46, 41, 37, 0.08);
+
+            --enter-top: #EC5B4B;
+            --enter-bottom: #E04433;
+            --enter-hover-top: #F06657;
+            --enter-hover-bottom: #E44C3B;
+            --enter-border: #C63A2B;
+            --enter-edge: #B03224;
+            --accent-enter: #E44C3B;
+
+            --matcha-top: #77B384;
+            --matcha-bottom: #629D6F;
+            --matcha-border: #528A5F;
+            --matcha-edge: #4A7D56;
+            --accent-matcha: #68A375;
+
+            --badge-butter-bg: #F9DE7B;
+            --badge-butter-border: #DFC054;
+            --badge-butter-ink: #5C4911;
+
+            --icon-green-bg: #E3F1E6;
+            --icon-green-border: #B9DBC0;
+            --icon-green-ink: #4A7D56;
+
+            --icon-amber-bg: #FDF2C6;
+            --icon-amber-border: #E9D17B;
+            --icon-amber-ink: #9A7111;
+
+            --icon-blue-bg: #E4EEF9;
+            --icon-blue-border: #BFD4EE;
+            --icon-blue-ink: #3F6EAE;
+
+            --cmp-up: #4A7D56;
+            --cmp-down: #C83D2E;
+
+            --hm-0-bg: #EAE2D3;
+            --hm-0-border: #D5CBB8;
+            --hm-1: #CCE2D0;
+            --hm-2: #9CC8A5;
+            --hm-3: #68A375;
+            --hm-4: #467D53;
+
+            --modal-backdrop: rgba(46, 41, 37, 0.5);
+            --card-shadow: rgba(46, 41, 37, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-desk: #1C1917;
+            --desk-dot: rgba(235, 224, 206, 0.075);
+            --surface-cream: #272320;
+            --surface-soft: #201D1A;
+            --surface-well: #171412;
+            --surface-input: #1E1B18;
+            --surface-row-hover: rgba(54, 48, 43, 0.55);
+            --surface-active-row: #352623;
+            --surface-cell-empty: #1F1C19;
+
+            --chassis-bg: #352E23;
+            --chassis-border: #594D38;
+            --chassis-edge: #15120E;
+            --chassis-ink: #F2EADF;
+
+            --lcd-bg: #1F1C19;
+            --lcd-border: #413A32;
+            --lcd-shadow: rgba(0, 0, 0, 0.35);
+
+            --border-warm: #3E3730;
+            --border-subtle: #332E28;
+            --border-dark: #13110F;
+
+            --ink-main: #EDE6D8;
+            --ink-muted: #A99E90;
+            --ink-soft: #7B7166;
+            --ink-inverse: #1C1917;
+
+            --key-top: #38322D;
+            --key-bottom: #2E2924;
+            --key-hover-top: #423B35;
+            --key-hover-bottom: #36302A;
+            --key-border: #4D453D;
+            --key-edge: #171411;
+            --key-gloss: rgba(255, 248, 235, 0.09);
+            --key-shadow: rgba(0, 0, 0, 0.32);
+
+            --enter-top: #DC6456;
+            --enter-bottom: #C84D3F;
+            --enter-hover-top: #E37062;
+            --enter-hover-bottom: #D4584A;
+            --enter-border: #A83E32;
+            --enter-edge: #7A2920;
+            --accent-enter: #E26D5E;
+
+            --matcha-top: #72A87E;
+            --matcha-bottom: #5D9269;
+            --matcha-border: #4D7D58;
+            --matcha-edge: #35593E;
+            --accent-matcha: #73AD7F;
+
+            --badge-butter-bg: #4A3F26;
+            --badge-butter-border: #7A673B;
+            --badge-butter-ink: #F2D680;
+
+            --icon-green-bg: #26352A;
+            --icon-green-border: #3F5C47;
+            --icon-green-ink: #8CC597;
+
+            --icon-amber-bg: #3A3220;
+            --icon-amber-border: #665632;
+            --icon-amber-ink: #EBC975;
+
+            --icon-blue-bg: #232E3B;
+            --icon-blue-border: #3B5069;
+            --icon-blue-ink: #8BB5EB;
+
+            --cmp-up: #8CC597;
+            --cmp-down: #EB8578;
+
+            --hm-0-bg: #1E1B18;
+            --hm-0-border: #38322C;
+            --hm-1: #304736;
+            --hm-2: #466B4F;
+            --hm-3: #60946C;
+            --hm-4: #84BD90;
+
+            --modal-backdrop: rgba(12, 10, 9, 0.72);
+            --card-shadow: rgba(0, 0, 0, 0.28);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-desk);
+            background-image: radial-gradient(var(--desk-dot) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--ink-main);
+            transition: background-color 0.22s ease, color 0.22s ease;
+        }
+
+        h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .font-mono-timer { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+        .ink-main { color: var(--ink-main); }
+        .ink-muted { color: var(--ink-muted); }
+        .ink-soft { color: var(--ink-soft); }
+        .ink-accent { color: var(--accent-enter); }
+        .ink-matcha { color: var(--accent-matcha); }
+        .cmp-up { color: var(--cmp-up); }
+        .cmp-down { color: var(--cmp-down); }
+
+        .border-retro { border-color: var(--border-warm); }
+        .border-subtle { border-color: var(--border-subtle); }
+        .bg-soft { background-color: var(--surface-soft); }
+        .bg-card { background-color: var(--surface-cream); }
+
+        .retro-card {
+            background-color: var(--surface-cream);
+            border: 2px solid var(--border-warm);
+            border-bottom-width: 5px;
+            border-bottom-color: var(--border-dark);
+            border-radius: 20px;
+            box-shadow: 0 6px 18px var(--card-shadow);
+            transition: background-color 0.22s ease, border-color 0.22s ease;
+        }
+
+        .retro-chassis-yellow {
+            background-color: var(--chassis-bg);
+            border: 2px solid var(--chassis-border);
+            border-bottom-width: 6px;
+            border-bottom-color: var(--chassis-edge);
+            border-radius: 24px;
+            box-shadow: 0 10px 24px var(--card-shadow);
+            color: var(--chassis-ink);
+            transition: background-color 0.22s ease, border-color 0.22s ease;
+        }
+
+        .retro-well {
+            background-color: var(--surface-well);
+            border: 2px solid var(--border-warm);
+            border-radius: 16px;
+            box-shadow: inset 0 2px 6px var(--lcd-shadow);
+            transition: background-color 0.22s ease, border-color 0.22s ease;
+        }
+
+        .retro-lcd {
+            background-color: var(--lcd-bg);
+            border: 2px solid var(--lcd-border);
+            border-radius: 16px;
+            box-shadow: inset 0 3px 8px var(--lcd-shadow);
+            transition: background-color 0.22s ease, border-color 0.22s ease;
+        }
+
+        .keycap {
+            background: linear-gradient(180deg, var(--key-top) 0%, var(--key-bottom) 100%);
+            border: 1.5px solid var(--key-border);
+            border-bottom: 4px solid var(--key-edge);
+            border-radius: 12px;
+            color: var(--ink-main);
+            box-shadow: 0 2px 4px var(--key-shadow), inset 0 1px 0 var(--key-gloss);
+            transition: transform 0.08s ease, border-bottom-width 0.08s ease, background 0.15s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .keycap:hover { background: linear-gradient(180deg, var(--key-hover-top) 0%, var(--key-hover-bottom) 100%); }
+        .keycap:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+        .keycap-enter {
+            background: linear-gradient(180deg, var(--enter-top) 0%, var(--enter-bottom) 100%);
+            border: 1.5px solid var(--enter-border);
+            border-bottom: 4px solid var(--enter-edge);
+            border-radius: 12px;
+            color: #FFFDF9;
+            box-shadow: 0 2px 6px rgba(176, 50, 36, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: transform 0.08s ease, border-bottom-width 0.08s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .keycap-enter:hover { background: linear-gradient(180deg, var(--enter-hover-top) 0%, var(--enter-hover-bottom) 100%); }
+        .keycap-enter:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+        .keycap-matcha {
+            background: linear-gradient(180deg, var(--matcha-top) 0%, var(--matcha-bottom) 100%);
+            border: 1.5px solid var(--matcha-border);
+            border-bottom: 4px solid var(--matcha-edge);
+            border-radius: 12px;
+            color: #FFFDF9;
+            box-shadow: 0 2px 5px rgba(53, 89, 62, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: transform 0.08s ease, border-bottom-width 0.08s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .keycap-matcha:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+        .seg-active { background-color: var(--ink-main); color: var(--ink-inverse); border-radius: 8px; }
+        .seg-inactive { color: var(--ink-muted); border-radius: 8px; }
+        .seg-inactive:hover { color: var(--ink-main); }
+
+        .subject-row {
+            background-color: var(--surface-cream);
+            border: 2px solid var(--border-warm);
+            border-bottom-width: 4px;
+            border-bottom-color: var(--border-dark);
+            border-radius: 16px;
+        }
+        .subject-row-active {
+            background-color: var(--surface-active-row);
+            border: 2px solid var(--accent-enter);
+            border-bottom-width: 4px;
+            border-bottom-color: var(--enter-edge);
+            border-radius: 16px;
+        }
+
+        .time-pill {
+            background-color: var(--surface-soft);
+            border: 1.5px solid var(--border-warm);
+            color: var(--ink-main);
+        }
+        .time-pill:hover { border-color: var(--accent-enter); color: var(--accent-enter); }
+        .time-pill-empty { background-color: transparent; border: 1.5px solid transparent; color: var(--ink-soft); }
+        .time-pill-empty:hover { background-color: var(--surface-soft); color: var(--ink-main); }
+
+        .badge-butter {
+            background-color: var(--badge-butter-bg);
+            border: 1px solid var(--badge-butter-border);
+            color: var(--badge-butter-ink);
+        }
+
+        .kpi-icon-green { background-color: var(--icon-green-bg); border: 2px solid var(--icon-green-border); color: var(--icon-green-ink); }
+        .kpi-icon-amber { background-color: var(--icon-amber-bg); border: 2px solid var(--icon-amber-border); color: var(--icon-amber-ink); }
+        .kpi-icon-blue { background-color: var(--icon-blue-bg); border: 2px solid var(--icon-blue-border); color: var(--icon-blue-ink); }
+
+        .habit-key {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, var(--key-top) 0%, var(--key-bottom) 100%);
+            border: 1.5px solid var(--key-border);
+            border-bottom: 4px solid var(--key-edge);
+            color: transparent;
+            transition: all 0.1s ease;
+            cursor: pointer;
+        }
+        .habit-key:hover { border-color: var(--ink-soft); }
+        .habit-key.checked {
+            background: linear-gradient(180deg, var(--matcha-top) 0%, var(--matcha-bottom) 100%);
+            border-color: var(--matcha-border);
+            border-bottom: 2px solid var(--matcha-edge);
+            transform: translateY(2px);
+            color: #FFFDF9;
+        }
+        .habit-row:hover { background-color: var(--surface-row-hover); }
+
+        .hm-0 { background-color: var(--hm-0-bg); border: 1px solid var(--hm-0-border); }
+        .hm-1 { background-color: var(--hm-1); }
+        .hm-2 { background-color: var(--hm-2); }
+        .hm-3 { background-color: var(--hm-3); }
+        .hm-4 { background-color: var(--hm-4); }
+
+        .retro-input {
+            background-color: var(--surface-input);
+            border: 2px solid var(--border-warm);
+            border-radius: 12px;
+            color: var(--ink-main);
+            transition: border-color 0.15s ease, background-color 0.2s ease;
+        }
+        .retro-input:focus { outline: none; border-color: var(--accent-enter); }
+        .modal-overlay { background-color: var(--modal-backdrop); }
+
+        .retro-scroll::-webkit-scrollbar { height: 7px; width: 7px; }
+        .retro-scroll::-webkit-scrollbar-track { background: var(--surface-well); border-radius: 6px; }
+        .retro-scroll::-webkit-scrollbar-thumb { background: var(--border-warm); border-radius: 6px; }
+
+        @keyframes led-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        .led-active { animation: led-blink 1.4s infinite; }
+    </style>
+</head>
+<body class="min-h-screen p-3.5 sm:p-5 lg:p-8 pb-24">
+
+    <div class="max-w-7xl mx-auto space-y-6">
+
+        <!-- BARRA SUPERIOR -->
+        <header class="retro-card px-4 sm:px-5 py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <div class="keycap-enter w-11 h-11 flex items-center justify-center shrink-0 pointer-events-none">
+                        <i data-lucide="command" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-lg sm:text-2xl font-bold tracking-tight ink-main">
+                                CENTRAL DE FOCO & HÁBITOS
+                            </h1>
+                            <span class="hidden sm:inline-block text-[10px] font-mono-timer uppercase font-bold tracking-widest px-2 py-0.5 rounded-md badge-butter">
+                                SYNC
+                            </span>
+                        </div>
+                        <p id="currentDateLabel" class="ink-muted text-xs font-medium mt-0.5 capitalize"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles: Abas + Nuvem + Tema + Backup -->
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="retro-well p-1 flex items-center gap-1">
+                    <button onclick="switchTab('all')" id="tab-all" class="tab-btn px-2.5 sm:px-3 py-1.5 text-xs font-bold uppercase tracking-wider">
+                        Tudo
+                    </button>
+                    <button onclick="switchTab('ypt')" id="tab-ypt" class="tab-btn px-2.5 sm:px-3 py-1.5 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="timer" class="w-3.5 h-3.5"></i> Estudos
+                    </button>
+                    <button onclick="switchTab('habits')" id="tab-habits" class="tab-btn px-2.5 sm:px-3 py-1.5 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="check-square" class="w-3.5 h-3.5"></i> Hábitos
+                    </button>
+                </div>
+
+                <!-- SINCRONIZAÇÃO NUVEM (FIREBASE) -->
+                <div id="cloudLoggedOut">
+                    <button onclick="signInWithGoogle()" class="keycap-matcha px-3 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+                        <span>Entrar (Nuvem)</span>
+                    </button>
+                </div>
+
+                <div id="cloudLoggedIn" class="hidden flex items-center gap-1.5 bg-soft border-2 border-retro rounded-xl px-2.5 py-1.5">
+                    <span id="syncDot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background:var(--accent-matcha)"></span>
+                    <div class="leading-tight">
+                        <div id="cloudUserName" class="text-[11px] font-bold ink-main max-w-[110px] truncate">Conta</div>
+                        <div id="syncStatusText" class="text-[10px] font-mono-timer ink-muted">Sincronizado</div>
+                    </div>
+                    <button onclick="signOutCloud()" title="Sair da conta Google" class="ml-1 p-1 rounded-lg ink-soft hover:opacity-80">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- MODO DIA / NOITE -->
+                <button onclick="toggleTheme()" id="themeToggleBtn" title="Alternar entre modo claro e noturno retrô" class="keycap px-3 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <i id="themeIcon" data-lucide="moon" class="w-3.5 h-3.5 ink-accent"></i>
+                    <span id="themeLabel">Noite</span>
+                </button>
+
+                <!-- BACKUP LOCAL -->
+                <div class="flex items-center gap-1.5">
+                    <button onclick="exportBackup()" title="Exportar Backup (.json)" class="keycap px-2.5 py-2 text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Backup</span>
+                    </button>
+                    <label title="Importar Backup (.json)" class="keycap px-2.5 py-2 text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Importar</span>
+                        <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========================================================= -->
+        <!-- SEÇÃO 1: ESTUDOS & FOCO (YPT)                             -->
+        <!-- ========================================================= -->
+        <section id="section-ypt" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full" style="background:var(--accent-enter); border:1px solid var(--enter-edge)"></span>
+                    <h2 class="text-base font-bold uppercase tracking-wider ink-main">Estudos & Sessões</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openTimeEditorModal(null, getTodayIso())" class="keycap px-3 py-1.5 text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 ink-accent"></i> Corrigir / Lançar Tempo
+                    </button>
+                    <button onclick="simulateStudyHistory()" class="keycap px-3 py-1.5 text-xs font-bold ink-muted">
+                        Simular Dados
+                    </button>
+                </div>
+            </div>
+
+            <!-- Linha 1: Cronômetro + Meta e Comparativos -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Chassi Principal do Cronômetro -->
+                <div class="lg:col-span-7 retro-chassis-yellow p-4 sm:p-5 flex flex-col gap-4">
+                    <div class="retro-lcd p-5 text-center space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono-timer font-bold uppercase tracking-widest ink-muted flex items-center gap-1.5">
+                                <span id="timerLed" class="w-2.5 h-2.5 rounded-full" style="background:var(--ink-soft)"></span>
+                                Total Estudado Hoje
+                            </span>
+                            <div class="retro-well p-1 flex gap-1 text-[11px]">
+                                <button onclick="setTimerMode('stopwatch')" id="mode-stopwatch" class="px-2.5 py-1 font-bold uppercase tracking-wider transition">Livre</button>
+                                <button onclick="setTimerMode('pomodoro')" id="mode-pomodoro" class="px-2.5 py-1 font-bold uppercase tracking-wider transition">Pomodoro</button>
+                            </div>
+                        </div>
+
+                        <div id="yptTotalTodayDisplay" class="font-mono-timer text-5xl sm:text-6xl font-bold tracking-tight ink-main py-1">
+                            00:00:00
+                        </div>
+
+                        <!-- Controles Pomodoro -->
+                        <div id="pomodoroControls" class="hidden pt-3 border-t-2 border-dashed border-retro space-y-3">
+                            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                                <span id="pomoPhaseBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-mono-timer font-bold uppercase tracking-wider text-white" style="background:var(--accent-enter)">
+                                    FOCO
+                                </span>
+                                <span id="pomoCountdownDisplay" class="font-mono-timer text-2xl font-bold ink-main">50:00</span>
+                                <button onclick="skipPomodoroPhase()" class="text-xs font-bold ink-muted hover:opacity-80 underline ml-1">Pular fase</button>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-center gap-1.5 text-xs">
+                                <button onclick="applyPomoPreset(50, 10)" class="keycap px-2.5 py-1 font-mono-timer font-bold text-[11px]">50/10</button>
+                                <button onclick="applyPomoPreset(45, 15)" class="keycap px-2.5 py-1 font-mono-timer font-bold text-[11px]">45/15</button>
+                                <button onclick="applyPomoPreset(25, 5)" class="keycap px-2.5 py-1 font-mono-timer font-bold text-[11px]">25/5</button>
+                                <div class="retro-input flex items-center gap-1 px-2 py-0.5">
+                                    <input id="customFocusMin" type="number" min="1" max="180" value="50" class="w-9 bg-transparent text-center font-mono-timer font-bold text-xs focus:outline-none">
+                                    <span class="ink-soft font-bold">/</span>
+                                    <input id="customBreakMin" type="number" min="1" max="60" value="10" class="w-8 bg-transparent text-center font-mono-timer font-bold text-xs focus:outline-none">
+                                    <button onclick="applyCustomPomo()" class="ink-accent font-bold text-xs pl-1">OK</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                            <div id="activeSubjectStatus" class="text-xs font-medium ink-muted">
+                                Aperte ▶ em uma matéria abaixo • Clique no tempo para corrigir
+                            </div>
+                            <button id="stopActiveBtn" onclick="stopTimer()" class="hidden keycap-enter px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                                <i data-lucide="square" class="w-3 h-3 fill-current"></i> Pausar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Matérias -->
+                    <div class="retro-well p-3 flex-1 flex flex-col justify-between gap-3">
+                        <div id="subjectsList" class="space-y-2 max-h-72 overflow-y-auto retro-scroll pr-1"></div>
+
+                        <form id="addSubjectForm" class="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-2 border-t-2 border-dashed border-retro">
+                            <input type="color" id="newSubjectColor" value="#E44C3B" title="Cor da etiqueta" class="retro-input w-10 h-10 cursor-pointer p-1 shrink-0">
+                            <input
+                                type="text"
+                                id="newSubjectName"
+                                placeholder="Nova matéria (ex: Cálculo, IA, Leitura)..."
+                                required
+                                class="retro-input flex-1 px-3 py-2 text-sm font-medium"
+                            >
+                            <button type="submit" class="keycap-enter px-4 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+                                <i data-lucide="corner-down-left" class="w-4 h-4"></i> Adicionar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Meta Diária + 4 Cards de Comparação -->
+                <div class="lg:col-span-5 flex flex-col gap-5">
+
+                    <div class="retro-card p-5 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-sm uppercase tracking-wider flex items-center gap-2 ink-main">
+                                    <i data-lucide="target" class="w-4 h-4 ink-accent"></i>
+                                    Meta Diária de Estudos
+                                </h3>
+                                <p class="text-xs ink-muted mt-0.5">Construa consistência um bloco por vez</p>
+                            </div>
+                            <button onclick="openGoalModal()" class="keycap px-3 py-1.5 text-xs font-bold flex items-center gap-1.5 shrink-0">
+                                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Meta
+                            </button>
+                        </div>
+
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <span id="goalProgressPct" class="font-mono-timer text-3xl font-bold ink-accent">0%</span>
+                                <span id="goalProgressFraction" class="font-mono-timer text-xs font-semibold ink-muted ml-2">0h 00m / 3h 00m</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] font-bold uppercase tracking-wider ink-muted block">Sequência</span>
+                                <span id="studyGoalStreak" class="font-mono-timer text-sm font-bold badge-butter px-2 py-0.5 rounded-md inline-block mt-0.5">0 dias</span>
+                            </div>
+                        </div>
+
+                        <div class="w-full h-4 rounded-full overflow-hidden border-2 border-retro p-0.5" style="background:var(--surface-well)">
+                            <div id="goalProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background:var(--accent-matcha)"></div>
+                        </div>
+
+                        <div class="bg-soft border border-retro rounded-xl px-3.5 py-2.5 text-xs font-medium ink-muted flex items-center gap-2.5">
+                            <i data-lucide="sparkles" class="w-4 h-4 shrink-0" style="color:var(--icon-amber-ink)"></i>
+                            <span id="goalMotivationText">Escolha uma matéria e aperte ▶ para começar hoje.</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3.5 flex-1">
+                        <div class="retro-card p-4 flex flex-col justify-between">
+                            <div class="flex items-center justify-between ink-muted text-[11px] font-bold uppercase tracking-wider">
+                                <span>Hoje</span>
+                                <i data-lucide="sun" class="w-4 h-4" style="color:var(--icon-amber-ink)"></i>
+                            </div>
+                            <div id="kpiStudyToday" class="font-mono-timer text-xl font-bold ink-main my-1.5">0h 00m</div>
+                            <div id="cmpTodayVsYesterday" class="text-[11px] font-semibold"></div>
+                        </div>
+
+                        <div class="retro-card p-4 flex flex-col justify-between">
+                            <div class="flex items-center justify-between ink-muted text-[11px] font-bold uppercase tracking-wider">
+                                <span>Semana</span>
+                                <i data-lucide="calendar-days" class="w-4 h-4" style="color:var(--icon-blue-ink)"></i>
+                            </div>
+                            <div id="kpiStudyWeek" class="font-mono-timer text-xl font-bold ink-main my-1.5">0h 00m</div>
+                            <div id="cmpWeekVsLast" class="text-[11px] font-semibold"></div>
+                        </div>
+
+                        <div class="retro-card p-4 flex flex-col justify-between">
+                            <div class="flex items-center justify-between ink-muted text-[11px] font-bold uppercase tracking-wider">
+                                <span>Este Mês</span>
+                                <i data-lucide="calendar-range" class="w-4 h-4 text-[#A792E0]"></i>
+                            </div>
+                            <div id="kpiStudyMonth" class="font-mono-timer text-xl font-bold ink-main my-1.5">0h 00m</div>
+                            <div id="cmpMonthVsLast" class="text-[11px] font-semibold"></div>
+                        </div>
+
+                        <div class="retro-card p-4 flex flex-col justify-between">
+                            <div class="flex items-center justify-between ink-muted text-[11px] font-bold uppercase tracking-wider">
+                                <span>Média (7d)</span>
+                                <i data-lucide="activity" class="w-4 h-4 ink-matcha"></i>
+                            </div>
+                            <div id="kpiStudyAvg7" class="font-mono-timer text-xl font-bold ink-main my-1.5">0h 00m</div>
+                            <div id="cmpTodayVsAvg" class="text-[11px] font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAPA DE CONCENTRAÇÃO YPT (ANO / MÊS / SEMANA) -->
+            <div class="retro-card p-5 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-dashed border-subtle pb-4">
+                    <div>
+                        <h3 class="font-bold text-base uppercase tracking-wider flex items-center gap-2 ink-main">
+                            <i data-lucide="calendar-heart" class="w-5 h-5 ink-accent"></i>
+                            Tempo de Concentração (Ano / Mês / Semana)
+                        </h3>
+                        <p class="text-xs ink-muted mt-0.5">Clique em qualquer mês ou dia para inspecionar e editar as horas por matéria</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="bg-soft border border-retro rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider ink-muted mr-1">Cor:</span>
+                            <button onclick="setConcentrationColor('#EC7CA0')" class="w-5 h-5 rounded-full border-2 border-white/80 shadow-sm transition hover:scale-110" style="background:#EC7CA0" title="Rosa YPT"></button>
+                            <button onclick="setConcentrationColor('#5B8FD9')" class="w-5 h-5 rounded-full border-2 border-white/80 shadow-sm transition hover:scale-110" style="background:#5B8FD9" title="Azul Retrô"></button>
+                            <button onclick="setConcentrationColor('#68A375')" class="w-5 h-5 rounded-full border-2 border-white/80 shadow-sm transition hover:scale-110" style="background:#68A375" title="Verde Matcha"></button>
+                            <button onclick="setConcentrationColor('#E46C55')" class="w-5 h-5 rounded-full border-2 border-white/80 shadow-sm transition hover:scale-110" style="background:#E46C55" title="Terracota"></button>
+                            <button onclick="setConcentrationColor('#9B84D6')" class="w-5 h-5 rounded-full border-2 border-white/80 shadow-sm transition hover:scale-110" style="background:#9B84D6" title="Lavanda"></button>
+                            <label title="Escolher cor personalizada" class="w-5 h-5 rounded-full border-2 border-retro bg-card flex items-center justify-center cursor-pointer overflow-hidden">
+                                <input id="customMapColorInput" type="color" onchange="setConcentrationColor(this.value)" class="w-8 h-8 cursor-pointer border-0 p-0">
+                            </label>
+                        </div>
+
+                        <div class="retro-well p-1 flex items-center gap-1">
+                            <button onclick="setConcentrationView('year')" id="cv-year" class="cv-btn px-3 py-1 text-xs font-bold uppercase tracking-wider">Ano</button>
+                            <button onclick="setConcentrationView('month')" id="cv-month" class="cv-btn px-3 py-1 text-xs font-bold uppercase tracking-wider">Mês</button>
+                            <button onclick="setConcentrationView('week')" id="cv-week" class="cv-btn px-3 py-1 text-xs font-bold uppercase tracking-wider">Semana</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="navigateConcentration(-1)" class="keycap w-9 h-9 flex items-center justify-center" title="Período anterior">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <div id="concentrationPeriodLabel" class="font-display text-lg font-bold ink-main min-w-[140px] text-center capitalize">2026</div>
+                        <button onclick="navigateConcentration(1)" class="keycap w-9 h-9 flex items-center justify-center" title="Próximo período">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="resetConcentrationToToday()" class="keycap px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider ink-muted">Hoje</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <div class="text-xs font-semibold ink-muted">
+                            Total no período: <span id="concentrationPeriodTotal" class="font-mono-timer font-bold ink-main">00:00:00</span>
+                        </div>
+                        <div id="concentrationLegend" class="flex items-center gap-1 text-[11px] ink-muted"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-8">
+                        <div id="concentrationGridContainer"></div>
+                    </div>
+
+                    <div class="lg:col-span-4 retro-well p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2 border-b border-retro pb-2.5">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest ink-muted block">Detalhamento</span>
+                                <h4 id="detailPanelTitle" class="font-display font-bold text-sm ink-main capitalize">Hoje</h4>
+                            </div>
+                            <span id="detailPanelTotal" class="font-mono-timer text-sm font-bold bg-card border border-retro px-2.5 py-1 rounded-lg ink-main">00:00:00</span>
+                        </div>
+
+                        <div id="detailPanelList" class="space-y-2 max-h-64 overflow-y-auto retro-scroll pr-1"></div>
+
+                        <button id="detailAddLogBtn" onclick="openTimeEditorModal(null, selectedDetailDateIso)" class="keycap w-full py-2 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5">
+                            <i data-lucide="plus" class="w-3.5 h-3.5 ink-accent"></i> Editar / Lançar neste dia
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos de Evolução + Distribuição por Matéria -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 retro-card p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="font-bold text-sm uppercase tracking-wider flex items-center gap-2 ink-main">
+                                <i data-lucide="bar-chart-2" class="w-4 h-4 ink-accent"></i>
+                                Comparativo de Evolução
+                            </h3>
+                            <p id="studyChartSubtitle" class="text-xs ink-muted mt-0.5">Horas por dia nos últimos 14 dias vs. meta</p>
+                        </div>
+                        <div class="retro-well p-1 flex gap-1 text-[11px] shrink-0">
+                            <button onclick="setStudyChartPeriod('daily')" id="sc-daily" class="sc-btn px-2.5 py-1 font-bold uppercase transition">14 Dias</button>
+                            <button onclick="setStudyChartPeriod('weekly')" id="sc-weekly" class="sc-btn px-2.5 py-1 font-bold uppercase transition">8 Semanas</button>
+                            <button onclick="setStudyChartPeriod('monthly')" id="sc-monthly" class="sc-btn px-2.5 py-1 font-bold uppercase transition">6 Meses</button>
+                        </div>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="studyComparisonChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 retro-card p-5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <h3 class="font-bold text-sm uppercase tracking-wider flex items-center gap-2 ink-main">
+                            <i data-lucide="pie-chart" class="w-4 h-4" style="color:var(--icon-blue-ink)"></i>
+                            Por Matéria
+                        </h3>
+                        <select id="subjectPiePeriod" onchange="renderSubjectPieChart()" class="retro-input px-2.5 py-1 text-xs font-bold">
+                            <option value="today">Hoje</option>
+                            <option value="week" selected>Esta Semana</option>
+                            <option value="month">Este Mês</option>
+                        </select>
+                    </div>
+                    <div class="relative h-52 w-full my-auto">
+                        <canvas id="subjectPieChart"></canvas>
+                    </div>
+                    <div id="subjectPieEmpty" class="hidden text-center text-xs ink-soft py-16 font-medium">
+                        Sem horas registradas neste período.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="section-divider" class="border-t-2 border-dashed border-retro my-2"></div>
+
+        <!-- ========================================================= -->
+        <!-- SEÇÃO 2: HÁBITOS DIÁRIOS & CALENDÁRIO ANUAL (GITHUB)      -->
+        <!-- ========================================================= -->
+        <section id="section-habits" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 px-1">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full" style="background:var(--accent-matcha); border:1px solid var(--matcha-edge)"></span>
+                    <h2 class="text-base font-bold uppercase tracking-wider ink-main">Hábitos Diários & Consistência Anual</h2>
+                </div>
+
+                <form id="addHabitForm" class="flex gap-2">
+                    <input type="text" id="newHabitInput" placeholder="Nova meta diária..." required class="retro-input px-3.5 py-2 text-sm font-medium w-full md:w-64">
+                    <button type="submit" class="keycap-matcha px-4 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Hábito
+                    </button>
+                </form>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="retro-card p-4 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl kpi-icon-green flex items-center justify-center shrink-0">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="ink-muted text-[11px] uppercase font-bold tracking-wider">Hábitos Hoje</p>
+                        <p id="todayProgress" class="font-mono-timer text-2xl font-bold ink-main">0%</p>
+                    </div>
+                </div>
+
+                <div class="retro-card p-4 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl kpi-icon-amber flex items-center justify-center shrink-0">
+                        <i data-lucide="flame" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="ink-muted text-[11px] uppercase font-bold tracking-wider">Melhor Sequência</p>
+                        <p id="bestStreak" class="font-mono-timer text-2xl font-bold ink-main">0 dias</p>
+                    </div>
+                </div>
+
+                <div class="retro-card p-4 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl kpi-icon-blue flex items-center justify-center shrink-0">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="ink-muted text-[11px] uppercase font-bold tracking-wider">Conclusões no Ano</p>
+                        <p id="yearlyTotal" class="font-mono-timer text-2xl font-bold ink-main">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 retro-card p-5 overflow-x-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-sm uppercase tracking-wider flex items-center gap-2 ink-main">
+                            <i data-lucide="calendar" class="w-4 h-4 ink-matcha"></i>
+                            Registro dos Últimos 7 Dias
+                        </h3>
+                        <button onclick="resetHabitsData()" class="text-xs font-bold ink-soft hover:opacity-80 transition">Restaurar padrão</button>
+                    </div>
+
+                    <table class="w-full text-left border-collapse min-w-[520px]">
+                        <thead>
+                            <tr id="tableHeader" class="border-b-2 border-subtle ink-muted text-[11px] uppercase tracking-wider"></tr>
+                        </thead>
+                        <tbody id="habitsList" class="divide-y text-sm" style="--tw-divide-opacity:1; border-color:var(--border-subtle)"></tbody>
+                    </table>
+                </div>
+
+                <div class="retro-card p-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-sm uppercase tracking-wider flex items-center gap-2 ink-main mb-1">
+                            <i data-lucide="trending-up" class="w-4 h-4 ink-matcha"></i>
+                            Ritmo da Semana
+                        </h3>
+                        <p class="text-xs ink-muted mb-5">Porcentagem concluída por dia</p>
+                    </div>
+                    <div class="relative h-60 w-full my-auto">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="retro-card p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="font-bold text-sm uppercase tracking-wider flex items-center gap-2 ink-main">
+                            <i data-lucide="grid" class="w-4 h-4 ink-matcha"></i>
+                            Consistência Anual de Hábitos (365 dias)
+                        </h3>
+                        <p class="text-xs ink-muted">Cada quadrado representa a taxa de conclusão diária dos seus hábitos</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="simulateYearData()" class="keycap px-3 py-1 text-xs font-bold ink-muted">Simular Ano</button>
+                        <div class="flex items-center gap-1 text-[11px] ink-muted">
+                            <span>Menos</span>
+                            <span class="w-3 h-3 rounded-sm hm-0 inline-block"></span>
+                            <span class="w-3 h-3 rounded-sm hm-1 inline-block"></span>
+                            <span class="w-3 h-3 rounded-sm hm-2 inline-block"></span>
+                            <span class="w-3 h-3 rounded-sm hm-3 inline-block"></span>
+                            <span class="w-3 h-3 rounded-sm hm-4 inline-block"></span>
+                            <span>Mais</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="retro-scroll overflow-x-auto pb-2">
+                    <div class="min-w-[780px]">
+                        <div id="heatmapMonths" class="flex text-[11px] font-semibold ink-muted mb-1.5 pl-8"></div>
+                        <div class="flex items-start gap-2">
+                            <div class="grid grid-rows-7 gap-[3px] text-[10px] font-semibold ink-soft pr-1 leading-[12px]">
+                                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                            </div>
+                            <div id="heatmapGrid" class="flex gap-[3px]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MINI-BARRA FLUTUANTE DO TIMER -->
+    <div id="floatingTimerBar" class="hidden fixed bottom-5 right-5 z-40 retro-chassis-yellow px-4 py-3 flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full led-active" style="background:var(--accent-enter)"></span>
+        <div>
+            <div id="floatSubjectName" class="text-xs font-bold leading-tight">Estudando</div>
+            <div id="floatTimeDisplay" class="font-mono-timer text-sm font-bold">00:00:00</div>
+        </div>
+        <button onclick="stopTimer()" class="keycap-enter p-2" title="Pausar">
+            <i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i>
+        </button>
+    </div>
+
+    <!-- MODAL: EDITAR / CORRIGIR TEMPO -->
+    <div id="editTimeModal" class="hidden fixed inset-0 z-50 modal-overlay backdrop-blur-[2px] flex items-center justify-center p-4" onclick="backdropClose(event, 'editTimeModal')">
+        <div class="retro-card p-6 w-full max-w-md space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold ink-main">Ajustar Tempo Estudado</h3>
+                <button onclick="closeModal('editTimeModal')" class="ink-soft hover:opacity-80">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs ink-muted">Defina o tempo exato para corrigir esquecimentos ou lançar estudos feitos offline.</p>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="text-[11px] font-bold uppercase tracking-wider ink-muted block mb-1">Matéria</label>
+                    <select id="timeEditSubject" onchange="loadCurrentTimeIntoModal()" class="retro-input w-full px-3 py-2 text-sm font-semibold"></select>
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold uppercase tracking-wider ink-muted block mb-1">Data</label>
+                    <input id="timeEditDate" type="date" onchange="loadCurrentTimeIntoModal()" class="retro-input w-full px-3 py-2 text-sm font-mono-timer font-semibold">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold uppercase tracking-wider ink-muted block mb-1">Tempo Exato Registrado</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="retro-well p-2 text-center">
+                            <input id="timeEditH" type="number" min="0" max="23" class="w-full bg-transparent text-center font-mono-timer text-xl font-bold ink-main focus:outline-none">
+                            <span class="text-[10px] font-bold uppercase ink-muted">Horas</span>
+                        </div>
+                        <div class="retro-well p-2 text-center">
+                            <input id="timeEditM" type="number" min="0" max="59" class="w-full bg-transparent text-center font-mono-timer text-xl font-bold ink-main focus:outline-none">
+                            <span class="text-[10px] font-bold uppercase ink-muted">Minutos</span>
+                        </div>
+                        <div class="retro-well p-2 text-center">
+                            <input id="timeEditS" type="number" min="0" max="59" class="w-full bg-transparent text-center font-mono-timer text-xl font-bold ink-main focus:outline-none">
+                            <span class="text-[10px] font-bold uppercase ink-muted">Segundos</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    <button type="button" onclick="nudgeModalTime(-3600)" class="keycap px-2.5 py-1 text-xs font-mono-timer font-bold">-1h</button>
+                    <button type="button" onclick="nudgeModalTime(-1800)" class="keycap px-2.5 py-1 text-xs font-mono-timer font-bold">-30m</button>
+                    <button type="button" onclick="nudgeModalTime(-600)" class="keycap px-2.5 py-1 text-xs font-mono-timer font-bold">-10m</button>
+                    <button type="button" onclick="nudgeModalTime(900)" class="keycap px-2.5 py-1 text-xs font-mono-timer font-bold">+15m</button>
+                    <button type="button" onclick="nudgeModalTime(1800)" class="keycap px-2.5 py-1 text-xs font-mono-timer font-bold">+30m</button>
+                    <button type="button" onclick="setModalTimeZero()" class="keycap px-2.5 py-1 text-xs font-bold ink-accent ml-auto">Zerar</button>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-subtle">
+                <button onclick="closeModal('editTimeModal')" class="keycap px-4 py-2 text-xs font-bold uppercase">Cancelar</button>
+                <button onclick="saveEditedTime()" class="keycap-enter px-5 py-2 text-xs font-bold uppercase tracking-wider">Salvar Tempo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: EDITAR META DIÁRIA -->
+    <div id="goalModal" class="hidden fixed inset-0 z-50 modal-overlay backdrop-blur-[2px] flex items-center justify-center p-4" onclick="backdropClose(event, 'goalModal')">
+        <div class="retro-card p-6 w-full max-w-sm space-y-4">
+            <h3 class="text-lg font-bold ink-main">Meta Diária de Estudos</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-[11px] font-bold uppercase ink-muted block mb-1">Horas</label>
+                    <input id="goalHoursInput" type="number" min="0" max="16" class="retro-input w-full px-3 py-2 font-mono-timer font-bold">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold uppercase ink-muted block mb-1">Minutos</label>
+                    <input id="goalMinutesInput" type="number" min="0" max="59" class="retro-input w-full px-3 py-2 font-mono-timer font-bold">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('goalModal')" class="keycap px-4 py-2 text-xs font-bold uppercase">Cancelar</button>
+                <button onclick="saveDailyGoal()" class="keycap-enter px-4 py-2 text-xs font-bold uppercase">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: EDITAR MATÉRIA -->
+    <div id="editSubjectModal" class="hidden fixed inset-0 z-50 modal-overlay backdrop-blur-[2px] flex items-center justify-center p-4" onclick="backdropClose(event, 'editSubjectModal')">
+        <div class="retro-card p-6 w-full max-w-sm space-y-4">
+            <h3 class="text-lg font-bold ink-main">Editar Matéria</h3>
+            <input type="hidden" id="editSubjectId">
+            <div class="space-y-3">
+                <div>
+                    <label class="text-[11px] font-bold uppercase ink-muted block mb-1">Nome da Matéria</label>
+                    <input id="editSubjectNameInput" type="text" class="retro-input w-full px-3 py-2 text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold uppercase ink-muted block mb-1">Cor da Etiqueta</label>
+                    <input id="editSubjectColorInput" type="color" class="retro-input w-full h-11 p-1 cursor-pointer">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('editSubjectModal')" class="keycap px-4 py-2 text-xs font-bold uppercase">Cancelar</button>
+                <button onclick="saveEditedSubject()" class="keycap-enter px-4 py-2 text-xs font-bold uppercase">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithRedirect,
+            getRedirectResult,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        // ==========================================================
+        // CONFIGURAÇÃO DO FIREBASE
+        // ==========================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBFWvLmTFI1OUXrC-upsQsiJfoVu4Qns20",
+            authDomain: "habitos-8749d.firebaseapp.com",
+            projectId: "habitos-8749d",
+            storageBucket: "habitos-8749d.firebasestorage.app",
+            messagingSenderId: "703269863069",
+            appId: "1:703269863069:web:84ea2ec37fcf26a7b71e74",
+            measurementId: "G-TSJFLEG76J"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        const CLIENT_ID = 'cli_' + Math.random().toString(36).slice(2, 10);
+        let currentUser = null;
+        let unsubscribeSnapshot = null;
+        let hasLoadedInitialCloud = false;
+        let cloudSyncDebounce = null;
+
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+
+        function setSyncBadge(status, colorVar = 'var(--accent-matcha)') {
+            const textEl = document.getElementById('syncStatusText');
+            const dotEl = document.getElementById('syncDot');
+            if (textEl) textEl.innerText = status;
+            if (dotEl) dotEl.style.background = colorVar;
+        }
+
+        function buildSyncPayload() {
+            return {
+                version: 5,
+                habits,
+                subjects,
+                studyLogs,
+                dailyGoalMinutes,
+                mapBaseColor,
+                theme: currentTheme,
+                lastClientId: CLIENT_ID,
+                updatedAt: Date.now()
+            };
+        }
+
+        async function pushToCloudNow() {
+            if (!currentUser) return;
+            try {
+                setSyncBadge('Salvando...', 'var(--icon-amber-ink)');
+                await setDoc(doc(db, 'users', currentUser.uid), buildSyncPayload());
+                setSyncBadge('Sincronizado', 'var(--accent-matcha)');
+            } catch (err) {
+                console.error('Erro ao salvar no Firestore:', err);
+                setSyncBadge('Erro ao salvar', 'var(--accent-enter)');
+            }
+        }
+
+        function scheduleCloudSync(immediate = false) {
+            if (!currentUser || !hasLoadedInitialCloud) return;
+            if (cloudSyncDebounce) clearTimeout(cloudSyncDebounce);
+            if (immediate) {
+                pushToCloudNow();
+            } else {
+                setSyncBadge('Salvando...', 'var(--icon-amber-ink)');
+                cloudSyncDebounce = setTimeout(() => {
+                    pushToCloudNow();
+                }, 450);
+            }
+        }
+
+        window.signInWithGoogle = async function() {
+            if (location.protocol === 'file:') {
+                alert('Para usar a sincronização na nuvem, abra o painel pelo seu link HTTPS no GitHub Pages (o login Google não funciona em arquivo local file://).');
+                return;
+            }
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
+                    await signInWithRedirect(auth, googleProvider);
+                } else if (err.code === 'auth/unauthorized-domain') {
+                    alert('Domínio não autorizado no Firebase! Vá em Firebase Console → Authentication → Configurações → Domínios autorizados e adicione: ' + location.hostname);
+                } else {
+                    alert('Erro ao entrar: ' + err.message);
+                }
+            }
+        };
+
+        window.signOutCloud = async function() {
+            if (!confirm('Desconectar sua conta Google deste aparelho?')) return;
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+            hasLoadedInitialCloud = false;
+            await signOut(auth);
+        };
+
+        getRedirectResult(auth).catch(() => {});
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            const outEl = document.getElementById('cloudLoggedOut');
+            const inEl = document.getElementById('cloudLoggedIn');
+
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+
+            if (user) {
+                outEl.classList.add('hidden');
+                inEl.classList.remove('hidden');
+                document.getElementById('cloudUserName').innerText = (user.displayName || user.email || 'Conectado').split(' ')[0];
+                setSyncBadge('Conectando...', 'var(--icon-amber-ink)');
+                hasLoadedInitialCloud = false;
+
+                const userDocRef = doc(db, 'users', user.uid);
+                unsubscribeSnapshot = onSnapshot(userDocRef, (snap) => {
+                    if (!snap.exists()) {
+                        hasLoadedInitialCloud = true;
+                        pushToCloudNow();
+                        return;
+                    }
+
+                    const remote = snap.data();
+                    if (hasLoadedInitialCloud && remote.lastClientId === CLIENT_ID) {
+                        setSyncBadge('Sincronizado', 'var(--accent-matcha)');
+                        return;
+                    }
+
+                    if (Array.isArray(remote.habits)) habits = remote.habits;
+                    if (Array.isArray(remote.subjects)) subjects = remote.subjects;
+                    if (remote.studyLogs && typeof remote.studyLogs === 'object') studyLogs = remote.studyLogs;
+                    if (typeof remote.dailyGoalMinutes === 'number') dailyGoalMinutes = remote.dailyGoalMinutes;
+                    if (typeof remote.mapBaseColor === 'string') mapBaseColor = remote.mapBaseColor;
+                    if (remote.theme === 'light' || remote.theme === 'dark') {
+                        currentTheme = remote.theme;
+                        localStorage.setItem('retro_theme_v1', currentTheme);
+                    }
+
+                    saveLocalOnly();
+                    hasLoadedInitialCloud = true;
+                    applyThemeUI(false);
+                    renderHabits();
+                    updateHabitsStatsAndChart(true);
+                    renderYptAll();
+                    setSyncBadge('Sincronizado', 'var(--accent-matcha)');
+                }, (err) => {
+                    console.error('Erro no listener Firestore:', err);
+                    setSyncBadge('Sem conexão', 'var(--accent-enter)');
+                });
+            } else {
+                outEl.classList.remove('hidden');
+                inEl.classList.add('hidden');
+                hasLoadedInitialCloud = false;
+            }
+            lucide.createIcons();
+        });
+
+        // ==========================================================
+        // TEMA RETRÔ (DIA / NOITE)
+        // ==========================================================
+        let currentTheme = localStorage.getItem('retro_theme_v1') || 'light';
+
+        function isDarkTheme() {
+            return currentTheme === 'dark';
+        }
+
+        function applyThemeUI(reRenderWidgets = false) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            const metaColor = document.getElementById('metaThemeColor');
+            if (metaColor) metaColor.setAttribute('content', isDarkTheme() ? '#1C1917' : '#EFE9DD');
+
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            if (isDarkTheme()) {
+                icon.setAttribute('data-lucide', 'sun');
+                label.innerText = 'Dia';
+            } else {
+                icon.setAttribute('data-lucide', 'moon');
+                label.innerText = 'Noite';
+            }
+
+            if (reRenderWidgets) {
+                renderConcentrationSection();
+                renderStudyComparisonChart();
+                renderSubjectPieChart();
+                updateHabitsStatsAndChart(true);
+            }
+            lucide.createIcons();
+        }
+
+        window.toggleTheme = function() {
+            currentTheme = isDarkTheme() ? 'light' : 'dark';
+            localStorage.setItem('retro_theme_v1', currentTheme);
+            applyThemeUI(true);
+            scheduleCloudSync();
+        };
+
+        // ==========================================================
+        // UTILITÁRIOS GERAIS & CORES
+        // ==========================================================
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        }
+
+        function formatLocalIso(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseLocalIso(iso) {
+            const [y, m, d] = iso.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function getTodayIso() {
+            return formatLocalIso(new Date());
+        }
+        window.getTodayIso = getTodayIso;
+
+        function formatHMS(totalSeconds) {
+            const s = Math.max(0, Math.floor(totalSeconds));
+            const h = Math.floor(s / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            const sec = s % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+        }
+
+        function formatHMCompact(totalSeconds) {
+            const s = Math.max(0, Math.floor(totalSeconds));
+            const h = Math.floor(s / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            return `${h}:${String(m).padStart(2, '0')}`;
+        }
+
+        function formatHM(totalSeconds) {
+            const s = Math.max(0, Math.floor(totalSeconds));
+            const h = Math.floor(s / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            return `${h}h ${String(m).padStart(2, '0')}m`;
+        }
+
+        function hexToRgb(hex) {
+            const clean = hex.replace('#', '');
+            const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+            const num = parseInt(full, 16);
+            return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+        }
+
+        function blendWithSurface(hex, ratio) {
+            const fg = hexToRgb(hex);
+            const bg = isDarkTheme() ? { r: 35, g: 31, b: 28 } : { r: 251, g: 248, b: 241 };
+            const r = Math.round(bg.r + (fg.r - bg.r) * ratio);
+            const g = Math.round(bg.g + (fg.g - bg.g) * ratio);
+            const b = Math.round(bg.b + (fg.b - bg.b) * ratio);
+            return { css: `rgb(${r}, ${g}, ${b})`, r, g, b };
+        }
+
+        function getContrastText(r, g, b) {
+            const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return lum > 0.66 ? '#2E2925' : '#FAF5EC';
+        }
+
+        function getShadeForValue(value, maxValue, baseHex) {
+            if (!value || value <= 0) {
+                return {
+                    bg: isDarkTheme() ? '#1F1C19' : '#FFFDF8',
+                    text: isDarkTheme() ? '#A99E90' : '#6E655B',
+                    level: 0
+                };
+            }
+            const norm = maxValue > 0 ? Math.min(1, value / maxValue) : 1;
+            const dark = isDarkTheme();
+            let ratio = dark ? 0.26 : 0.28;
+            let level = 1;
+            if (norm > 0.75) { ratio = dark ? 0.82 : 0.95; level = 4; }
+            else if (norm > 0.50) { ratio = dark ? 0.62 : 0.72; level = 3; }
+            else if (norm > 0.25) { ratio = dark ? 0.42 : 0.48; level = 2; }
+
+            const mixed = blendWithSurface(baseHex, ratio);
+            return { bg: mixed.css, text: getContrastText(mixed.r, mixed.g, mixed.b), level };
+        }
+
+        function playBeep(isBreakEnd = false) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(isBreakEnd ? 660 : 880, ctx.currentTime);
+                gain.gain.setValueAtTime(0.14, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.55);
+            } catch (e) {}
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+        window.closeModal = closeModal;
+
+        window.backdropClose = function(e, id) {
+            if (e.target.id === id) closeModal(id);
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') ['editTimeModal', 'goalModal', 'editSubjectModal'].forEach(closeModal);
+        });
+
+        document.getElementById('currentDateLabel').innerText = new Date().toLocaleDateString('pt-BR', {
+            weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+        });
+
+        // ==========================================================
+        // NAVEGAÇÃO POR ABAS
+        // ==========================================================
+        let currentTab = localStorage.getItem('dashboard_tab_v1') || 'all';
+
+        window.switchTab = function(tab) {
+            currentTab = tab;
+            localStorage.setItem('dashboard_tab_v1', tab);
+
+            const secYpt = document.getElementById('section-ypt');
+            const secHabits = document.getElementById('section-habits');
+            const divider = document.getElementById('section-divider');
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = 'tab-btn seg-inactive px-2.5 sm:px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5';
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.className = 'tab-btn keycap-enter px-2.5 sm:px-3 py-1.5 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5';
+            }
+
+            if (tab === 'all') {
+                secYpt.classList.remove('hidden');
+                secHabits.classList.remove('hidden');
+                divider.classList.remove('hidden');
+            } else if (tab === 'ypt') {
+                secYpt.classList.remove('hidden');
+                secHabits.classList.add('hidden');
+                divider.classList.add('hidden');
+            } else {
+                secYpt.classList.add('hidden');
+                secHabits.classList.remove('hidden');
+                divider.classList.add('hidden');
+            }
+            updateFloatingBar();
+        };
+
+        // ==========================================================
+        // DADOS LOCAIS + PERSISTÊNCIA
+        // ==========================================================
+        const defaultSubjects = [
+            { id: 'sub_1', name: 'Algoritmos & Programação', color: '#E44C3B' },
+            { id: 'sub_2', name: 'Inteligência Artificial / Dados', color: '#68A375' },
+            { id: 'sub_3', name: 'Inglês', color: '#5B8FD9' },
+            { id: 'sub_4', name: 'Leitura', color: '#9B84D6' }
+        ];
+
+        const defaultHabits = [
+            { id: 1, name: 'Estudar / Revisar Matérias', history: {} },
+            { id: 2, name: 'Treino / Corrida', history: {} },
+            { id: 3, name: 'Passear com o cachorro', history: {} },
+            { id: 4, name: 'Leitura / Prática de Inglês', history: {} }
+        ];
+
+        let subjects = JSON.parse(localStorage.getItem('ypt_subjects_v1')) || defaultSubjects;
+        let studyLogs = JSON.parse(localStorage.getItem('ypt_logs_v1')) || {};
+        let dailyGoalMinutes = parseInt(localStorage.getItem('ypt_goal_minutes_v1')) || 180;
+        let mapBaseColor = localStorage.getItem('ypt_map_color_v1') || '#EC7CA0';
+        let habits = JSON.parse(localStorage.getItem('user_habits_v1')) || defaultHabits;
+
+        function saveLocalOnly() {
+            localStorage.setItem('ypt_subjects_v1', JSON.stringify(subjects));
+            localStorage.setItem('ypt_logs_v1', JSON.stringify(studyLogs));
+            localStorage.setItem('ypt_goal_minutes_v1', String(dailyGoalMinutes));
+            localStorage.setItem('ypt_map_color_v1', mapBaseColor);
+            localStorage.setItem('user_habits_v1', JSON.stringify(habits));
+        }
+
+        function saveYptData(immediateCloud = false) {
+            saveLocalOnly();
+            scheduleCloudSync(immediateCloud);
+        }
+
+        function saveHabits() {
+            saveLocalOnly();
+            scheduleCloudSync();
+        }
+
+        function getSubjectSecondsOnDate(iso, subId) {
+            return (studyLogs[iso] && studyLogs[iso][subId]) ? studyLogs[iso][subId] : 0;
+        }
+
+        function getTotalSecondsOnDate(iso) {
+            if (!studyLogs[iso]) return 0;
+            return Object.values(studyLogs[iso]).reduce((acc, v) => acc + v, 0);
+        }
+
+        function addSecondsToLog(iso, subId, sec) {
+            if (sec <= 0) return;
+            if (!studyLogs[iso]) studyLogs[iso] = {};
+            studyLogs[iso][subId] = (studyLogs[iso][subId] || 0) + sec;
+        }
+
+        function setExactSecondsOnLog(iso, subId, sec) {
+            const cleanSec = Math.max(0, Math.floor(sec));
+            if (!studyLogs[iso]) studyLogs[iso] = {};
+            if (cleanSec === 0) {
+                delete studyLogs[iso][subId];
+                if (Object.keys(studyLogs[iso]).length === 0) delete studyLogs[iso];
+            } else {
+                studyLogs[iso][subId] = cleanSec;
+            }
+        }
+
+        // ==========================================================
+        // CRONÔMETRO LIVRE + POMODORO
+        // ==========================================================
+        let timerMode = 'stopwatch';
+        let activeSubjectId = null;
+        let timerInterval = null;
+        let lastTickMs = null;
+        let unsavedLocalSeconds = 0;
+        let unsavedCloudSeconds = 0;
+
+        let pomoFocusSec = 50 * 60;
+        let pomoBreakSec = 10 * 60;
+        let pomoRemainingSec = pomoFocusSec;
+        let pomoPhase = 'focus';
+
+        window.setTimerMode = function(mode) {
+            timerMode = mode;
+            const swBtn = document.getElementById('mode-stopwatch');
+            const pmBtn = document.getElementById('mode-pomodoro');
+            const pmControls = document.getElementById('pomodoroControls');
+
+            if (mode === 'stopwatch') {
+                swBtn.className = 'seg-active px-2.5 py-1 font-bold uppercase tracking-wider transition';
+                pmBtn.className = 'seg-inactive px-2.5 py-1 font-bold uppercase tracking-wider transition';
+                pmControls.classList.add('hidden');
+            } else {
+                pmBtn.className = 'seg-active px-2.5 py-1 font-bold uppercase tracking-wider transition';
+                swBtn.className = 'seg-inactive px-2.5 py-1 font-bold uppercase tracking-wider transition';
+                pmControls.classList.remove('hidden');
+                updatePomodoroUI();
+            }
+        };
+
+        window.applyPomoPreset = function(focusMin, breakMin) {
+            pomoFocusSec = focusMin * 60;
+            pomoBreakSec = breakMin * 60;
+            document.getElementById('customFocusMin').value = focusMin;
+            document.getElementById('customBreakMin').value = breakMin;
+            pomoPhase = 'focus';
+            pomoRemainingSec = pomoFocusSec;
+            updatePomodoroUI();
+        };
+
+        window.applyCustomPomo = function() {
+            const f = Math.max(1, parseInt(document.getElementById('customFocusMin').value) || 25);
+            const b = Math.max(1, parseInt(document.getElementById('customBreakMin').value) || 5);
+            applyPomoPreset(f, b);
+        };
+
+        window.skipPomodoroPhase = function() {
+            pomoPhase = pomoPhase === 'focus' ? 'break' : 'focus';
+            pomoRemainingSec = pomoPhase === 'focus' ? pomoFocusSec : pomoBreakSec;
+            updatePomodoroUI();
+        };
+
+        function updatePomodoroUI() {
+            const badge = document.getElementById('pomoPhaseBadge');
+            const disp = document.getElementById('pomoCountdownDisplay');
+            const m = Math.floor(pomoRemainingSec / 60);
+            const s = pomoRemainingSec % 60;
+            disp.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+            if (pomoPhase === 'focus') {
+                badge.innerText = 'FOCO';
+                badge.style.background = 'var(--accent-enter)';
+            } else {
+                badge.innerText = 'PAUSA';
+                badge.style.background = 'var(--accent-matcha)';
+            }
+        }
+
+        window.toggleSubjectTimer = function(subId) {
+            if (activeSubjectId === subId && timerInterval) {
+                stopTimer();
+                return;
+            }
+            if (timerInterval) stopTimer();
+            activeSubjectId = subId;
+            lastTickMs = Date.now();
+            unsavedLocalSeconds = 0;
+            unsavedCloudSeconds = 0;
+            timerInterval = setInterval(tickTimer, 500);
+            renderYptAll();
+        };
+
+        window.stopTimer = function() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            activeSubjectId = null;
+            lastTickMs = null;
+            saveYptData(true);
+            document.title = 'Central Retrô • Hábitos & Estudos';
+            renderYptAll();
+        };
+
+        function tickTimer() {
+            if (!activeSubjectId || !lastTickMs) return;
+            const now = Date.now();
+            const deltaSec = Math.floor((now - lastTickMs) / 1000);
+            if (deltaSec <= 0) return;
+
+            lastTickMs += deltaSec * 1000;
+            const todayIso = getTodayIso();
+
+            if (timerMode === 'pomodoro') {
+                pomoRemainingSec -= deltaSec;
+                if (pomoPhase === 'focus') {
+                    addSecondsToLog(todayIso, activeSubjectId, deltaSec);
+                    unsavedLocalSeconds += deltaSec;
+                    unsavedCloudSeconds += deltaSec;
+                }
+                if (pomoRemainingSec <= 0) {
+                    const wasFocus = pomoPhase === 'focus';
+                    playBeep(!wasFocus);
+                    pomoPhase = wasFocus ? 'break' : 'focus';
+                    pomoRemainingSec = wasFocus ? pomoBreakSec : pomoFocusSec;
+                    saveYptData(true);
+                    unsavedLocalSeconds = 0;
+                    unsavedCloudSeconds = 0;
+                }
+                updatePomodoroUI();
+            } else {
+                addSecondsToLog(todayIso, activeSubjectId, deltaSec);
+                unsavedLocalSeconds += deltaSec;
+                unsavedCloudSeconds += deltaSec;
+            }
+
+            if (unsavedLocalSeconds >= 10) {
+                saveLocalOnly();
+                unsavedLocalSeconds = 0;
+            }
+            if (unsavedCloudSeconds >= 30) {
+                scheduleCloudSync(true);
+                unsavedCloudSeconds = 0;
+            }
+
+            const totalToday = getTotalSecondsOnDate(todayIso);
+            const subToday = getSubjectSecondsOnDate(todayIso, activeSubjectId);
+            const subObj = subjects.find(s => s.id === activeSubjectId);
+
+            document.getElementById('yptTotalTodayDisplay').innerText = formatHMS(totalToday);
+            const subTimerEl = document.getElementById(`sub-time-${activeSubjectId}`);
+            if (subTimerEl) subTimerEl.innerText = formatHMS(subToday);
+
+            const titleTime = timerMode === 'pomodoro'
+                ? `${Math.floor(pomoRemainingSec/60)}:${String(pomoRemainingSec%60).padStart(2,'0')}`
+                : formatHMS(totalToday);
+            document.title = `▶ ${titleTime} • ${subObj ? subObj.name : 'Estudando'}`;
+
+            updateFloatingBar();
+            updateGoalProgressOnly();
+        }
+
+        function updateFloatingBar() {
+            const bar = document.getElementById('floatingTimerBar');
+            if (activeSubjectId && timerInterval && currentTab === 'habits') {
+                const sub = subjects.find(s => s.id === activeSubjectId);
+                document.getElementById('floatSubjectName').innerText = sub ? sub.name : 'Estudando';
+                document.getElementById('floatTimeDisplay').innerText = formatHMS(getTotalSecondsOnDate(getTodayIso()));
+                bar.classList.remove('hidden');
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden' && timerInterval) {
+                saveYptData(true);
+            }
+        });
+
+        window.addEventListener('beforeunload', () => {
+            if (timerInterval) saveLocalOnly();
+        });
+
+        // ==========================================================
+        // RENDERIZAR MATÉRIAS
+        // ==========================================================
+        function renderSubjects() {
+            const container = document.getElementById('subjectsList');
+            container.innerHTML = '';
+            const todayIso = getTodayIso();
+
+            if (subjects.length === 0) {
+                container.innerHTML = `<p class="text-center text-xs ink-muted py-6 font-medium">Nenhuma matéria cadastrada. Adicione uma abaixo!</p>`;
+                return;
+            }
+
+            subjects.forEach(sub => {
+                const isRunning = activeSubjectId === sub.id && timerInterval !== null;
+                const secToday = getSubjectSecondsOnDate(todayIso, sub.id);
+
+                const row = document.createElement('div');
+                row.className = `flex items-center justify-between gap-2.5 p-2.5 transition ${isRunning ? 'subject-row-active' : 'subject-row'}`;
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button
+                            onclick="toggleSubjectTimer('${sub.id}')"
+                            class="${isRunning ? 'keycap-enter' : 'keycap'} w-9 h-9 flex items-center justify-center shrink-0"
+                            title="${isRunning ? 'Pausar sessão' : 'Iniciar sessão'}"
+                        >
+                            <i data-lucide="${isRunning ? 'pause' : 'play'}" class="w-4 h-4 ${isRunning ? '' : 'ml-0.5'} fill-current"></i>
+                        </button>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full border border-black/20 shrink-0" style="background-color: ${sub.color}"></span>
+                                <span class="font-bold text-sm ink-main truncate">${escapeHtml(sub.name)}</span>
+                            </div>
+                            ${isRunning ? `<span class="text-[11px] font-bold ink-accent">${timerMode === 'pomodoro' && pomoPhase === 'break' ? 'Em pausa...' : 'Cronometrando agora'}</span>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button
+                            onclick="openTimeEditorModal('${sub.id}', '${todayIso}')"
+                            id="sub-time-${sub.id}"
+                            title="Clique para editar ou corrigir o tempo de hoje"
+                            class="font-mono-timer text-sm font-bold px-2.5 py-1 rounded-lg transition ${secToday > 0 ? 'time-pill' : 'time-pill-empty'}"
+                        >
+                            ${formatHMS(secToday)}
+                        </button>
+                        <button onclick="openTimeEditorModal('${sub.id}', '${todayIso}')" class="p-1.5 rounded-lg ink-muted hover:opacity-80 transition" title="Corrigir tempo">
+                            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="openEditSubjectModal('${sub.id}')" class="p-1.5 rounded-lg ink-muted hover:opacity-80 transition" title="Renomear / cor">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="deleteSubject('${sub.id}')" class="p-1.5 rounded-lg ink-soft hover:opacity-80 transition" title="Excluir matéria">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            const statusEl = document.getElementById('activeSubjectStatus');
+            const stopBtn = document.getElementById('stopActiveBtn');
+            const led = document.getElementById('timerLed');
+            if (activeSubjectId && timerInterval) {
+                const activeSub = subjects.find(s => s.id === activeSubjectId);
+                statusEl.innerHTML = `Focando em <strong class="ink-accent">${escapeHtml(activeSub ? activeSub.name : '')}</strong>`;
+                stopBtn.classList.remove('hidden');
+                led.style.background = 'var(--accent-enter)';
+                led.classList.add('led-active');
+            } else {
+                statusEl.innerText = 'Aperte ▶ em uma matéria abaixo • Clique no tempo para corrigir';
+                stopBtn.classList.add('hidden');
+                led.style.background = 'var(--ink-soft)';
+                led.classList.remove('led-active');
+            }
+
+            lucide.createIcons();
+        }
+
+        document.getElementById('addSubjectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('newSubjectName');
+            const colorInput = document.getElementById('newSubjectColor');
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            subjects.push({ id: 'sub_' + Date.now(), name, color: colorInput.value });
+            nameInput.value = '';
+            saveYptData();
+            renderYptAll();
+        });
+
+        window.openEditSubjectModal = function(subId) {
+            const sub = subjects.find(s => s.id === subId);
+            if (!sub) return;
+            document.getElementById('editSubjectId').value = sub.id;
+            document.getElementById('editSubjectNameInput').value = sub.name;
+            document.getElementById('editSubjectColorInput').value = sub.color;
+            document.getElementById('editSubjectModal').classList.remove('hidden');
+        };
+
+        window.saveEditedSubject = function() {
+            const id = document.getElementById('editSubjectId').value;
+            const name = document.getElementById('editSubjectNameInput').value.trim();
+            const color = document.getElementById('editSubjectColorInput').value;
+            const sub = subjects.find(s => s.id === id);
+            if (sub && name) {
+                sub.name = name;
+                sub.color = color;
+                saveYptData();
+                renderYptAll();
+            }
+            closeModal('editSubjectModal');
+        };
+
+        window.deleteSubject = function(subId) {
+            if (!confirm('Excluir esta matéria da lista? (As horas já registradas no histórico continuam contabilizadas.)')) return;
+            if (activeSubjectId === subId) stopTimer();
+            subjects = subjects.filter(s => s.id !== subId);
+            saveYptData();
+            renderYptAll();
+        };
+
+        // ==========================================================
+        // EDITOR DE TEMPO EXATO
+        // ==========================================================
+        window.openTimeEditorModal = function(subId, dateIso) {
+            const sel = document.getElementById('timeEditSubject');
+            if (subjects.length === 0) {
+                alert('Cadastre pelo menos uma matéria primeiro.');
+                return;
+            }
+            const options = subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`);
+            if (subId && !subjects.some(s => s.id === subId)) {
+                options.push(`<option value="${subId}">Matéria removida (${subId})</option>`);
+            }
+            sel.innerHTML = options.join('');
+            if (subId) sel.value = subId;
+
+            document.getElementById('timeEditDate').value = dateIso || getTodayIso();
+            loadCurrentTimeIntoModal();
+            document.getElementById('editTimeModal').classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        window.loadCurrentTimeIntoModal = function() {
+            const subId = document.getElementById('timeEditSubject').value;
+            const dateIso = document.getElementById('timeEditDate').value;
+            setModalHMS(getSubjectSecondsOnDate(dateIso, subId));
+        };
+
+        function setModalHMS(totalSec) {
+            const s = Math.max(0, Math.floor(totalSec));
+            document.getElementById('timeEditH').value = Math.floor(s / 3600);
+            document.getElementById('timeEditM').value = Math.floor((s % 3600) / 60);
+            document.getElementById('timeEditS').value = s % 60;
+        }
+
+        function getModalTotalSeconds() {
+            const h = Math.max(0, parseInt(document.getElementById('timeEditH').value) || 0);
+            const m = Math.max(0, parseInt(document.getElementById('timeEditM').value) || 0);
+            const s = Math.max(0, parseInt(document.getElementById('timeEditS').value) || 0);
+            return h * 3600 + m * 60 + s;
+        }
+
+        window.nudgeModalTime = function(deltaSec) {
+            setModalHMS(Math.max(0, getModalTotalSeconds() + deltaSec));
+        };
+
+        window.setModalTimeZero = function() {
+            setModalHMS(0);
+        };
+
+        window.saveEditedTime = function() {
+            const subId = document.getElementById('timeEditSubject').value;
+            const dateIso = document.getElementById('timeEditDate').value;
+            const totalSec = getModalTotalSeconds();
+
+            if (!subId || !dateIso) return;
+            if (activeSubjectId === subId && dateIso === getTodayIso() && timerInterval) {
+                stopTimer();
+            }
+
+            setExactSecondsOnLog(dateIso, subId, totalSec);
+            saveYptData(true);
+            closeModal('editTimeModal');
+            renderYptAll();
+        };
+
+        // ==========================================================
+        // META DIÁRIA & KPIS COMPARATIVOS
+        // ==========================================================
+        window.openGoalModal = function() {
+            document.getElementById('goalHoursInput').value = Math.floor(dailyGoalMinutes / 60);
+            document.getElementById('goalMinutesInput').value = dailyGoalMinutes % 60;
+            document.getElementById('goalModal').classList.remove('hidden');
+        };
+
+        window.saveDailyGoal = function() {
+            const h = Math.max(0, parseInt(document.getElementById('goalHoursInput').value) || 0);
+            const m = Math.max(0, Math.min(59, parseInt(document.getElementById('goalMinutesInput').value) || 0));
+            dailyGoalMinutes = Math.max(10, h * 60 + m);
+            saveYptData();
+            closeModal('goalModal');
+            renderYptAll();
+        };
+
+        function updateGoalProgressOnly() {
+            const todaySec = getTotalSecondsOnDate(getTodayIso());
+            const goalSec = dailyGoalMinutes * 60;
+            const pct = goalSec > 0 ? Math.min(100, Math.round((todaySec / goalSec) * 100)) : 0;
+            const rawPct = goalSec > 0 ? Math.round((todaySec / goalSec) * 100) : 0;
+
+            document.getElementById('goalProgressPct').innerText = `${rawPct}%`;
+            document.getElementById('goalProgressFraction').innerText = `${formatHM(todaySec)} / ${formatHM(goalSec)}`;
+            document.getElementById('goalProgressBar').style.width = `${pct}%`;
+
+            let goalStreak = 0;
+            for (let i = 0; i < 365; i++) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                if (getTotalSecondsOnDate(formatLocalIso(d)) >= goalSec) goalStreak++;
+                else {
+                    if (i === 0) continue;
+                    break;
+                }
+            }
+            document.getElementById('studyGoalStreak').innerText = `${goalStreak} ${goalStreak === 1 ? 'dia' : 'dias'}`;
+
+            const msgEl = document.getElementById('goalMotivationText');
+            if (todaySec === 0) msgEl.innerText = 'Os primeiros 15 minutos são o empurrão inicial. Dê o play e quebre a inércia!';
+            else if (rawPct < 40) msgEl.innerText = 'Bom início! Mantenha a constância — mais um bloco e você já embala.';
+            else if (rawPct < 80) msgEl.innerText = 'Ritmo sólido! Você já passou da metade da sua meta de hoje.';
+            else if (rawPct < 100) {
+                const remMin = Math.ceil((goalSec - todaySec) / 60);
+                msgEl.innerText = `Reta final: faltam apenas ${remMin} minutos para fechar 100% da meta.`;
+            } else {
+                msgEl.innerText = 'Meta cumprida! Excelente disciplina hoje.';
+            }
+        }
+
+        function sumSecondsBetween(startDate, endDate) {
+            let total = 0;
+            const cur = new Date(startDate);
+            cur.setHours(0, 0, 0, 0);
+            const end = new Date(endDate);
+            end.setHours(0, 0, 0, 0);
+            while (cur <= end) {
+                total += getTotalSecondsOnDate(formatLocalIso(cur));
+                cur.setDate(cur.getDate() + 1);
+            }
+            return total;
+        }
+
+        function formatComparisonBadge(currentSec, prevSec, labelPrefix) {
+            const diff = currentSec - prevSec;
+            if (prevSec === 0 && currentSec === 0) return `<span class="ink-soft">${labelPrefix}: sem registro</span>`;
+            if (prevSec === 0) return `<span class="cmp-up">▲ +${formatHM(currentSec)} (${labelPrefix}: 0m)</span>`;
+            const pct = Math.round((diff / prevSec) * 100);
+            if (diff >= 0) return `<span class="cmp-up">▲ +${pct}% (${labelPrefix}: ${formatHM(prevSec)})</span>`;
+            return `<span class="cmp-down">▼ ${pct}% (${labelPrefix}: ${formatHM(prevSec)})</span>`;
+        }
+
+        function updateStudyKpis() {
+            const now = new Date();
+            const todaySec = getTotalSecondsOnDate(getTodayIso());
+
+            const yesterday = new Date(now);
+            yesterday.setDate(now.getDate() - 1);
+            const yesterdaySec = getTotalSecondsOnDate(formatLocalIso(yesterday));
+
+            const dayOfWeek = (now.getDay() + 6) % 7;
+            const startOfThisWeek = new Date(now);
+            startOfThisWeek.setDate(now.getDate() - dayOfWeek);
+            const thisWeekSec = sumSecondsBetween(startOfThisWeek, now);
+
+            const startOfLastWeek = new Date(startOfThisWeek);
+            startOfLastWeek.setDate(startOfThisWeek.getDate() - 7);
+            const endOfLastWeek = new Date(startOfThisWeek);
+            endOfLastWeek.setDate(startOfThisWeek.getDate() - 1);
+            const lastWeekSec = sumSecondsBetween(startOfLastWeek, endOfLastWeek);
+
+            const startOfThisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+            const thisMonthSec = sumSecondsBetween(startOfThisMonth, now);
+
+            const startOfLastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+            const endOfLastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+            const lastMonthSec = sumSecondsBetween(startOfLastMonth, endOfLastMonth);
+
+            const sevenDaysAgo = new Date(now);
+            sevenDaysAgo.setDate(now.getDate() - 6);
+            const avg7Sec = Math.round(sumSecondsBetween(sevenDaysAgo, now) / 7);
+
+            document.getElementById('yptTotalTodayDisplay').innerText = formatHMS(todaySec);
+            document.getElementById('kpiStudyToday').innerText = formatHM(todaySec);
+            document.getElementById('kpiStudyWeek').innerText = formatHM(thisWeekSec);
+            document.getElementById('kpiStudyMonth').innerText = formatHM(thisMonthSec);
+            document.getElementById('kpiStudyAvg7').innerText = formatHM(avg7Sec);
+
+            document.getElementById('cmpTodayVsYesterday').innerHTML = formatComparisonBadge(todaySec, yesterdaySec, 'ontem');
+            document.getElementById('cmpWeekVsLast').innerHTML = formatComparisonBadge(thisWeekSec, lastWeekSec, 'sem. ant.');
+            document.getElementById('cmpMonthVsLast').innerHTML = formatComparisonBadge(thisMonthSec, lastMonthSec, 'mês ant.');
+            document.getElementById('cmpTodayVsAvg').innerHTML = formatComparisonBadge(todaySec, avg7Sec, 'média');
+
+            updateGoalProgressOnly();
+        }
+
+        // ==========================================================
+        // MAPA DE CONCENTRAÇÃO YPT (ANO / MÊS / SEMANA)
+        // ==========================================================
+        let concentrationView = 'year';
+        let concYear = new Date().getFullYear();
+        let concMonth = new Date().getMonth();
+        let concWeekStart = (() => {
+            const d = new Date();
+            const dow = (d.getDay() + 6) % 7;
+            d.setDate(d.getDate() - dow);
+            d.setHours(0, 0, 0, 0);
+            return d;
+        })();
+        let selectedDetailDateIso = getTodayIso();
+        window.selectedDetailDateIso = selectedDetailDateIso;
+
+        const MONTH_ABBR = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+        const WEEK_ABBR_MON = ['seg.', 'ter.', 'qua.', 'qui.', 'sex.', 'sáb.', 'dom.'];
+
+        window.setConcentrationColor = function(hex) {
+            mapBaseColor = hex;
+            document.getElementById('customMapColorInput').value = hex;
+            saveYptData();
+            renderConcentrationSection();
+        };
+
+        window.setConcentrationView = function(view) {
+            concentrationView = view;
+            renderConcentrationSection();
+        };
+
+        window.navigateConcentration = function(delta) {
+            if (concentrationView === 'year') {
+                concYear += delta;
+            } else if (concentrationView === 'month') {
+                concMonth += delta;
+                if (concMonth < 0) { concMonth = 11; concYear--; }
+                if (concMonth > 11) { concMonth = 0; concYear++; }
+            } else {
+                concWeekStart = new Date(concWeekStart);
+                concWeekStart.setDate(concWeekStart.getDate() + delta * 7);
+            }
+            renderConcentrationSection();
+        };
+
+        window.resetConcentrationToToday = function() {
+            const now = new Date();
+            concYear = now.getFullYear();
+            concMonth = now.getMonth();
+            const dow = (now.getDay() + 6) % 7;
+            concWeekStart = new Date(now);
+            concWeekStart.setDate(now.getDate() - dow);
+            concWeekStart.setHours(0, 0, 0, 0);
+            selectedDetailDateIso = getTodayIso();
+            window.selectedDetailDateIso = selectedDetailDateIso;
+            renderConcentrationSection();
+        };
+
+        window.openMonthFromYear = function(monthIdx) {
+            concMonth = monthIdx;
+            concentrationView = 'month';
+            const now = new Date();
+            selectedDetailDateIso = (concYear === now.getFullYear() && concMonth === now.getMonth())
+                ? getTodayIso()
+                : formatLocalIso(new Date(concYear, concMonth, 1));
+            window.selectedDetailDateIso = selectedDetailDateIso;
+            renderConcentrationSection();
+        };
+
+        window.selectDetailDate = function(iso) {
+            selectedDetailDateIso = iso;
+            window.selectedDetailDateIso = selectedDetailDateIso;
+            renderConcentrationSection();
+        };
+
+        function renderConcentrationLegend() {
+            const el = document.getElementById('concentrationLegend');
+            const ratios = isDarkTheme() ? [0, 0.26, 0.42, 0.62, 0.82] : [0, 0.28, 0.48, 0.72, 0.95];
+            const emptyBg = isDarkTheme() ? '#1F1C19' : '#FFFDF8';
+            const swatches = ratios.map(r => {
+                const bg = r === 0 ? emptyBg : blendWithSurface(mapBaseColor, r).css;
+                return `<span class="w-3.5 h-3.5 rounded-sm border border-retro inline-block" style="background:${bg}"></span>`;
+            }).join('');
+            el.innerHTML = `<span>Menos</span>${swatches}<span>Mais</span>`;
+        }
+
+        function renderConcentrationSection() {
+            document.getElementById('customMapColorInput').value = mapBaseColor;
+
+            document.querySelectorAll('.cv-btn').forEach(b => {
+                b.className = 'cv-btn seg-inactive px-3 py-1 text-xs font-bold uppercase tracking-wider transition';
+            });
+            const activeCv = document.getElementById(`cv-${concentrationView}`);
+            if (activeCv) activeCv.className = 'cv-btn seg-active px-3 py-1 text-xs font-bold uppercase tracking-wider';
+
+            renderConcentrationLegend();
+
+            const gridEl = document.getElementById('concentrationGridContainer');
+            const labelEl = document.getElementById('concentrationPeriodLabel');
+            const totalEl = document.getElementById('concentrationPeriodTotal');
+            const today = new Date();
+            const todayIso = getTodayIso();
+            const ringColor = 'var(--ink-main)';
+            const cellBorder = 'var(--border-subtle)';
+
+            if (concentrationView === 'year') {
+                labelEl.innerText = String(concYear);
+                const monthTotals = [];
+                let yearTotal = 0;
+
+                for (let m = 0; m < 12; m++) {
+                    const sec = sumSecondsBetween(new Date(concYear, m, 1), new Date(concYear, m + 1, 0));
+                    monthTotals.push(sec);
+                    yearTotal += sec;
+                }
+
+                totalEl.innerText = formatHMS(yearTotal);
+                const maxMonth = Math.max(...monthTotals, 1);
+
+                let html = `<div class="grid grid-cols-3 sm:grid-cols-4 border-2 border-retro rounded-2xl overflow-hidden" style="background:var(--surface-cell-empty)">`;
+                for (let m = 0; m < 12; m++) {
+                    const sec = monthTotals[m];
+                    const shade = getShadeForValue(sec, maxMonth, mapBaseColor);
+                    const isCurrentMonth = concYear === today.getFullYear() && m === today.getMonth();
+
+                    html += `
+                        <button
+                            onclick="openMonthFromYear(${m})"
+                            class="p-4 sm:p-5 text-center transition hover:brightness-105 flex flex-col items-center justify-center min-h-[96px] relative"
+                            style="background-color:${shade.bg}; color:${shade.text}; border:1px solid ${cellBorder}; ${isCurrentMonth ? `box-shadow: inset 0 0 0 2px ${ringColor}; z-index:2;` : ''}"
+                            title="Clique para ver os dias de ${MONTH_ABBR[m]} ${concYear}"
+                        >
+                            <span class="text-sm font-bold">${MONTH_ABBR[m]}</span>
+                            <span class="font-mono-timer text-xs sm:text-sm font-semibold mt-1.5 ${sec > 0 ? 'opacity-95' : 'opacity-0'}">
+                                ${sec > 0 ? formatHMS(sec) : '00:00:00'}
+                            </span>
+                        </button>
+                    `;
+                }
+                html += `</div>`;
+                gridEl.innerHTML = html;
+
+                renderDetailPanelForRange(`Ano de ${concYear}`, new Date(concYear, 0, 1), new Date(concYear, 11, 31));
+
+            } else if (concentrationView === 'month') {
+                labelEl.innerText = `${MONTH_ABBR[concMonth]} ${concYear}`;
+                const firstDay = new Date(concYear, concMonth, 1);
+                const lastDay = new Date(concYear, concMonth + 1, 0);
+                totalEl.innerText = formatHMS(sumSecondsBetween(firstDay, lastDay));
+
+                const startDow = (firstDay.getDay() + 6) % 7;
+                const gridStart = new Date(firstDay);
+                gridStart.setDate(firstDay.getDate() - startDow);
+
+                const totalCells = (startDow + lastDay.getDate()) > 35 ? 42 : 35;
+                const cells = [];
+                let maxDaySec = 1;
+
+                for (let i = 0; i < totalCells; i++) {
+                    const d = new Date(gridStart);
+                    d.setDate(gridStart.getDate() + i);
+                    const iso = formatLocalIso(d);
+                    const sec = getTotalSecondsOnDate(iso);
+                    const inMonth = d.getMonth() === concMonth;
+                    if (inMonth && sec > maxDaySec) maxDaySec = sec;
+                    cells.push({ date: d, iso, sec, inMonth });
+                }
+
+                const scaleMax = Math.max(maxDaySec, dailyGoalMinutes * 60);
+
+                let html = `
+                    <div class="grid grid-cols-7 gap-1 mb-1.5 text-center text-[11px] font-bold uppercase tracking-wider ink-muted">
+                        ${WEEK_ABBR_MON.map(w => `<div>${w}</div>`).join('')}
+                    </div>
+                    <div class="grid grid-cols-7 border-2 border-retro rounded-2xl overflow-hidden" style="background:var(--surface-cell-empty)">
+                `;
+
+                cells.forEach(c => {
+                    const shade = getShadeForValue(c.sec, scaleMax, mapBaseColor);
+                    const isSelected = c.iso === selectedDetailDateIso;
+                    const isToday = c.iso === todayIso;
+
+                    html += `
+                        <button
+                            onclick="selectDetailDate('${c.iso}')"
+                            class="min-h-[66px] sm:min-h-[72px] p-1.5 flex flex-col items-center justify-between transition hover:brightness-105 ${c.inMonth ? '' : 'opacity-40'}"
+                            style="background-color:${shade.bg}; color:${shade.text}; border:1px solid ${cellBorder}; ${isSelected ? `box-shadow: inset 0 0 0 2px ${ringColor}; z-index:2;` : ''}"
+                        >
+                            <span class="text-xs font-bold px-1.5 py-0.5 rounded-md ${isToday && !isSelected ? 'underline decoration-2' : ''}"
+                                style="${isSelected ? 'background:var(--ink-main); color:var(--ink-inverse);' : ''}">
+                                ${c.date.getDate()}
+                            </span>
+                            <span class="font-mono-timer text-[11px] sm:text-xs font-semibold ${c.sec > 0 ? '' : 'opacity-0'}">
+                                ${c.sec > 0 ? formatHMCompact(c.sec) : '0:00'}
+                            </span>
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+                gridEl.innerHTML = html;
+
+                renderDetailPanelForSingleDay(selectedDetailDateIso);
+
+            } else {
+                const weekEnd = new Date(concWeekStart);
+                weekEnd.setDate(concWeekStart.getDate() + 6);
+                labelEl.innerText = `${concWeekStart.getDate()} ${MONTH_ABBR[concWeekStart.getMonth()]} – ${weekEnd.getDate()} ${MONTH_ABBR[weekEnd.getMonth()]}`;
+
+                const weekDays = [];
+                let weekTotal = 0;
+                let maxSec = dailyGoalMinutes * 60;
+
+                for (let i = 0; i < 7; i++) {
+                    const d = new Date(concWeekStart);
+                    d.setDate(concWeekStart.getDate() + i);
+                    const iso = formatLocalIso(d);
+                    const sec = getTotalSecondsOnDate(iso);
+                    weekTotal += sec;
+                    if (sec > maxSec) maxSec = sec;
+                    weekDays.push({ date: d, iso, sec, dayLabel: WEEK_ABBR_MON[i] });
+                }
+
+                totalEl.innerText = formatHMS(weekTotal);
+
+                if (!weekDays.some(wd => wd.iso === selectedDetailDateIso)) {
+                    const todayInWeek = weekDays.find(wd => wd.iso === todayIso);
+                    selectedDetailDateIso = todayInWeek ? todayIso : weekDays[0].iso;
+                    window.selectedDetailDateIso = selectedDetailDateIso;
+                }
+
+                let html = `<div class="grid grid-cols-2 sm:grid-cols-7 gap-2.5">`;
+                weekDays.forEach(wd => {
+                    const shade = getShadeForValue(wd.sec, maxSec, mapBaseColor);
+                    const isSelected = wd.iso === selectedDetailDateIso;
+                    html += `
+                        <button
+                            onclick="selectDetailDate('${wd.iso}')"
+                            class="p-3 rounded-2xl border-2 border-b-4 flex flex-col items-center justify-between min-h-[120px] transition active:translate-y-0.5"
+                            style="background-color:${shade.bg}; color:${shade.text}; border-color:${isSelected ? 'var(--ink-main)' : 'var(--border-warm)'}; border-bottom-color:${isSelected ? 'var(--ink-main)' : 'var(--border-dark)'};"
+                        >
+                            <span class="text-[11px] font-bold uppercase tracking-wider opacity-85">${wd.dayLabel}</span>
+                            <span class="font-display text-xl font-bold px-2 py-0.5 rounded-lg" style="${isSelected ? 'background:var(--ink-main); color:var(--ink-inverse);' : ''}">
+                                ${wd.date.getDate()}
+                            </span>
+                            <span class="font-mono-timer text-xs font-bold">${wd.sec > 0 ? formatHMCompact(wd.sec) : '—'}</span>
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+
+                const weekSubTotals = collectSubjectTotalsInRange(concWeekStart, weekEnd);
+                if (Object.keys(weekSubTotals).length > 0) {
+                    html += `<div class="mt-4 pt-3 border-t-2 border-dashed border-subtle flex flex-wrap gap-2">`;
+                    Object.entries(weekSubTotals).sort((a, b) => b[1] - a[1]).forEach(([subId, sec]) => {
+                        const sub = subjects.find(s => s.id === subId);
+                        html += `
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-soft border border-retro px-2.5 py-1 rounded-lg ink-main">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background:${sub ? sub.color : '#968B7E'}"></span>
+                                ${escapeHtml(sub ? sub.name : 'Removida')}: <strong class="font-mono-timer">${formatHM(sec)}</strong>
+                            </span>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+
+                gridEl.innerHTML = html;
+                renderDetailPanelForSingleDay(selectedDetailDateIso);
+            }
+
+            lucide.createIcons();
+        }
+
+        function collectSubjectTotalsInRange(startDate, endDate) {
+            const totals = {};
+            const cur = new Date(startDate);
+            cur.setHours(0, 0, 0, 0);
+            const end = new Date(endDate);
+            end.setHours(0, 0, 0, 0);
+            while (cur <= end) {
+                const iso = formatLocalIso(cur);
+                if (studyLogs[iso]) {
+                    Object.entries(studyLogs[iso]).forEach(([subId, sec]) => {
+                        if (sec > 0) totals[subId] = (totals[subId] || 0) + sec;
+                    });
+                }
+                cur.setDate(cur.getDate() + 1);
+            }
+            return totals;
+        }
+
+        function renderDetailPanelForSingleDay(iso) {
+            const d = parseLocalIso(iso);
+            document.getElementById('detailPanelTitle').innerText = d.toLocaleDateString('pt-BR', {
+                weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+            });
+
+            const dayLogs = studyLogs[iso] || {};
+            document.getElementById('detailPanelTotal').innerText = formatHMS(getTotalSecondsOnDate(iso));
+
+            const listEl = document.getElementById('detailPanelList');
+            const entries = Object.entries(dayLogs).filter(([, sec]) => sec > 0).sort((a, b) => b[1] - a[1]);
+
+            if (entries.length === 0) {
+                listEl.innerHTML = `<p class="text-xs ink-muted text-center py-6 font-medium">Nenhum estudo registrado neste dia.</p>`;
+            } else {
+                listEl.innerHTML = entries.map(([subId, sec]) => {
+                    const sub = subjects.find(s => s.id === subId);
+                    return `
+                        <div class="bg-card border border-retro rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${sub ? sub.color : '#968B7E'}"></span>
+                                <span class="text-xs font-bold ink-main truncate">${escapeHtml(sub ? sub.name : 'Matéria removida')}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="font-mono-timer text-xs font-bold ink-main">${formatHMS(sec)}</span>
+                                <button onclick="openTimeEditorModal('${subId}', '${iso}')" class="p-1 ink-muted hover:opacity-80" title="Editar tempo deste dia">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const btn = document.getElementById('detailAddLogBtn');
+            btn.classList.remove('hidden');
+            btn.setAttribute('onclick', `openTimeEditorModal(null, '${iso}')`);
+        }
+
+        function renderDetailPanelForRange(title, startDate, endDate) {
+            document.getElementById('detailPanelTitle').innerText = title;
+            const totals = collectSubjectTotalsInRange(startDate, endDate);
+            const sum = Object.values(totals).reduce((a, b) => a + b, 0);
+            document.getElementById('detailPanelTotal').innerText = formatHMS(sum);
+
+            const listEl = document.getElementById('detailPanelList');
+            const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+
+            if (entries.length === 0) {
+                listEl.innerHTML = `<p class="text-xs ink-muted text-center py-6 font-medium">Sem registros em ${title}. Clique em um mês para lançar dias.</p>`;
+            } else {
+                listEl.innerHTML = entries.map(([subId, sec]) => {
+                    const sub = subjects.find(s => s.id === subId);
+                    const pct = sum > 0 ? Math.round((sec / sum) * 100) : 0;
+                    return `
+                        <div class="bg-card border border-retro rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${sub ? sub.color : '#968B7E'}"></span>
+                                <span class="text-xs font-bold ink-main truncate">${escapeHtml(sub ? sub.name : 'Matéria removida')}</span>
+                            </div>
+                            <span class="font-mono-timer text-xs font-bold ink-main shrink-0">${formatHM(sec)} <span class="ink-soft">(${pct}%)</span></span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const btn = document.getElementById('detailAddLogBtn');
+            btn.classList.remove('hidden');
+            btn.setAttribute('onclick', `openTimeEditorModal(null, '${getTodayIso()}')`);
+        }
+
+        // ==========================================================
+        // GRÁFICOS DE ESTUDOS
+        // ==========================================================
+        let studyComparisonChart = null;
+        let subjectPieChart = null;
+        let currentStudyChartPeriod = 'daily';
+
+        function getChartPalette() {
+            const dark = isDarkTheme();
+            return {
+                tick: dark ? '#A99E90' : '#6E655B',
+                legend: dark ? '#EDE6D8' : '#2E2925',
+                grid: dark ? 'rgba(237, 230, 216, 0.08)' : 'rgba(110, 101, 91, 0.14)',
+                tooltipBg: dark ? '#141210' : '#2E2925',
+                tooltipText: '#FBF8F1',
+                barToday: dark ? '#DC6456' : '#E44C3B',
+                barGoal: dark ? '#73AD7F' : '#68A375',
+                barMuted: dark ? '#4A433B' : '#D5CBB8',
+                barWeek: dark ? '#6F9EE0' : '#5B8FD9',
+                barMonth: dark ? '#A993E0' : '#9B84D6',
+                goalLine: dark ? '#EBC975' : '#C89216',
+                donutBorder: dark ? '#272320' : '#FBF8F1',
+                habitLine: dark ? '#84BD90' : '#4A7D56',
+                habitFill: dark ? 'rgba(132, 189, 144, 0.18)' : 'rgba(104, 163, 117, 0.22)'
+            };
+        }
+
+        window.setStudyChartPeriod = function(period) {
+            currentStudyChartPeriod = period;
+            document.querySelectorAll('.sc-btn').forEach(b => {
+                b.className = 'sc-btn seg-inactive px-2.5 py-1 font-bold uppercase transition';
+            });
+            const active = document.getElementById(`sc-${period}`);
+            if (active) active.className = 'sc-btn seg-active px-2.5 py-1 font-bold uppercase';
+            renderStudyComparisonChart();
+        };
+
+        function renderStudyComparisonChart() {
+            const ctx = document.getElementById('studyComparisonChart').getContext('2d');
+            const pal = getChartPalette();
+            const now = new Date();
+            const labels = [];
+            const hoursData = [];
+            const barColors = [];
+            let datasets = [];
+
+            if (currentStudyChartPeriod === 'daily') {
+                document.getElementById('studyChartSubtitle').innerText = 'Horas estudadas por dia nos últimos 14 dias vs. meta diária';
+                const goalHours = +(dailyGoalMinutes / 60).toFixed(2);
+                const goalLine = [];
+
+                for (let i = 13; i >= 0; i--) {
+                    const d = new Date(now);
+                    d.setDate(now.getDate() - i);
+                    const hrs = +(getTotalSecondsOnDate(formatLocalIso(d)) / 3600).toFixed(2);
+                    labels.push(`${d.getDate()}/${d.getMonth() + 1}`);
+                    hoursData.push(hrs);
+                    goalLine.push(goalHours);
+                    barColors.push(i === 0 ? pal.barToday : (hrs >= goalHours ? pal.barGoal : pal.barMuted));
+                }
+
+                datasets = [
+                    { type: 'bar', label: 'Horas Estudadas', data: hoursData, backgroundColor: barColors, borderRadius: 7 },
+                    { type: 'line', label: 'Meta Diária', data: goalLine, borderColor: pal.goalLine, borderWidth: 2, borderDash: [6, 4], pointRadius: 0, fill: false }
+                ];
+            } else if (currentStudyChartPeriod === 'weekly') {
+                document.getElementById('studyChartSubtitle').innerText = 'Comparação de horas acumuladas nas últimas 8 semanas (Seg–Dom)';
+                const dayOfWeek = (now.getDay() + 6) % 7;
+                const startOfThisWeek = new Date(now);
+                startOfThisWeek.setDate(now.getDate() - dayOfWeek);
+
+                for (let w = 7; w >= 0; w--) {
+                    const start = new Date(startOfThisWeek);
+                    start.setDate(startOfThisWeek.getDate() - w * 7);
+                    const end = new Date(start);
+                    end.setDate(start.getDate() + 6);
+                    labels.push(w === 0 ? 'Atual' : `${start.getDate()}/${start.getMonth() + 1}`);
+                    hoursData.push(+(sumSecondsBetween(start, end) / 3600).toFixed(2));
+                    barColors.push(w === 0 ? pal.barToday : pal.barWeek);
+                }
+                datasets = [{ type: 'bar', label: 'Horas na Semana', data: hoursData, backgroundColor: barColors, borderRadius: 7 }];
+            } else {
+                document.getElementById('studyChartSubtitle').innerText = 'Comparação de horas acumuladas nos últimos 6 meses';
+                for (let m = 5; m >= 0; m--) {
+                    const start = new Date(now.getFullYear(), now.getMonth() - m, 1);
+                    const end = new Date(now.getFullYear(), now.getMonth() - m + 1, 0);
+                    labels.push(`${MONTH_ABBR[start.getMonth()]}/${String(start.getFullYear()).slice(-2)}`);
+                    hoursData.push(+(sumSecondsBetween(start, end) / 3600).toFixed(2));
+                    barColors.push(m === 0 ? pal.barToday : pal.barMonth);
+                }
+                datasets = [{ type: 'bar', label: 'Horas no Mês', data: hoursData, backgroundColor: barColors, borderRadius: 7 }];
+            }
+
+            if (studyComparisonChart) studyComparisonChart.destroy();
+            studyComparisonChart = new Chart(ctx, {
+                data: { labels, datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: currentStudyChartPeriod === 'daily', labels: { color: pal.tick, boxWidth: 12, font: { family: 'DM Sans', weight: '600', size: 11 } } },
+                        tooltip: {
+                            backgroundColor: pal.tooltipBg,
+                            titleColor: pal.tooltipText,
+                            bodyColor: pal.tooltipText,
+                            callbacks: { label: c => ` ${c.dataset.label}: ${formatHM(c.parsed.y * 3600)}` }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: pal.grid }, ticks: { color: pal.tick, font: { family: 'JetBrains Mono', size: 11 }, callback: v => v + 'h' } },
+                        x: { grid: { display: false }, ticks: { color: pal.tick, font: { family: 'JetBrains Mono', size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        window.renderSubjectPieChart = function() {
+            const pal = getChartPalette();
+            const period = document.getElementById('subjectPiePeriod').value;
+            const now = new Date();
+            let start = new Date(now);
+            if (period === 'week') {
+                const dayOfWeek = (now.getDay() + 6) % 7;
+                start.setDate(now.getDate() - dayOfWeek);
+            } else if (period === 'month') {
+                start = new Date(now.getFullYear(), now.getMonth(), 1);
+            }
+            const totalsBySub = collectSubjectTotalsInRange(start, now);
+
+            const labels = [];
+            const data = [];
+            const colors = [];
+
+            Object.entries(totalsBySub).forEach(([subId, sec]) => {
+                if (sec <= 0) return;
+                const sub = subjects.find(s => s.id === subId);
+                labels.push(sub ? sub.name : 'Matéria removida');
+                data.push(+(sec / 3600).toFixed(2));
+                colors.push(sub ? sub.color : '#968B7E');
+            });
+
+            const canvas = document.getElementById('subjectPieChart');
+            const emptyMsg = document.getElementById('subjectPieEmpty');
+
+            if (data.length === 0) {
+                canvas.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                if (subjectPieChart) { subjectPieChart.destroy(); subjectPieChart = null; }
+                return;
+            }
+
+            canvas.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+
+            if (subjectPieChart) subjectPieChart.destroy();
+            subjectPieChart = new Chart(canvas.getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels,
+                    datasets: [{ data, backgroundColor: colors, borderColor: pal.donutBorder, borderWidth: 3 }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: pal.legend, boxWidth: 10, padding: 10, font: { family: 'DM Sans', weight: '600', size: 11 } } },
+                        tooltip: {
+                            backgroundColor: pal.tooltipBg,
+                            titleColor: pal.tooltipText,
+                            bodyColor: pal.tooltipText,
+                            callbacks: { label: c => ` ${c.label}: ${formatHM(c.parsed * 3600)}` }
+                        }
+                    }
+                }
+            });
+        };
+
+        window.simulateStudyHistory = function() {
+            if (!confirm('Preencher os últimos 180 dias com sessões de exemplo?')) return;
+            for (let i = 0; i < 180; i++) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                const iso = formatLocalIso(d);
+                studyLogs[iso] = {};
+                subjects.forEach(s => {
+                    if (Math.random() > 0.35) studyLogs[iso][s.id] = (20 + Math.floor(Math.random() * 85)) * 60;
+                });
+            }
+            saveYptData(true);
+            renderYptAll();
+        };
+
+        function renderYptAll() {
+            renderSubjects();
+            updateStudyKpis();
+            renderConcentrationSection();
+            renderStudyComparisonChart();
+            renderSubjectPieChart();
+            updateFloatingBar();
+        }
+
+        // ==========================================================
+        // MÓDULO 2: HÁBITOS & MAPA ANUAL (GITHUB)
+        // ==========================================================
+        function getLast7Days() {
+            const days = [];
+            const weekDaysShort = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                const iso = formatLocalIso(d);
+                const label = `${weekDaysShort[d.getDay()]} (${d.getDate()}/${d.getMonth() + 1})`;
+                days.push({ iso, label, isToday: i === 0 });
+            }
+            return days;
+        }
+
+        const daysList = getLast7Days();
+        let weeklyHabitChart = null;
+
+        window.resetHabitsData = function() {
+            if (confirm('Restaurar os hábitos de exemplo? Isso apagará suas marcações atuais de hábitos.')) {
+                habits = JSON.parse(JSON.stringify(defaultHabits));
+                saveHabits();
+                renderHabits();
+                updateHabitsStatsAndChart(true);
+            }
+        };
+
+        window.simulateYearData = function() {
+            for (let i = 0; i < 365; i++) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                const iso = formatLocalIso(d);
+                habits.forEach(h => { h.history[iso] = Math.random() > 0.35; });
+            }
+            saveHabits();
+            renderHabits();
+            updateHabitsStatsAndChart();
+        };
+
+        function calculateHabitStreak(history) {
+            let streak = 0;
+            for (let i = 0; i < 365; i++) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                if (history[formatLocalIso(d)]) streak++;
+                else {
+                    if (i === 0) continue;
+                    break;
+                }
+            }
+            return streak;
+        }
+
+        function renderHabitsHeader() {
+            const tr = document.getElementById('tableHeader');
+            tr.innerHTML = `<th class="py-3 px-2 font-bold">Meta Diária</th>`;
+            daysList.forEach(d => {
+                const highlight = d.isToday ? 'ink-accent font-bold' : '';
+                tr.innerHTML += `<th class="py-3 px-1.5 text-center ${highlight}">${d.label.split(' ')[0]}<br><span class="text-[10px] font-mono-timer opacity-75">${d.label.split(' ')[1]}</span></th>`;
+            });
+            tr.innerHTML += `<th class="py-3 px-2 text-center">Seq.</th><th class="py-3 px-2 text-right">Ação</th>`;
+        }
+
+        function renderHabits() {
+            const tbody = document.getElementById('habitsList');
+            tbody.innerHTML = '';
+
+            if (habits.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" class="text-center py-8 ink-soft font-medium">Nenhum hábito cadastrado. Adicione um acima!</td></tr>`;
+                return;
+            }
+
+            habits.forEach(habit => {
+                const streak = calculateHabitStreak(habit.history);
+                const tr = document.createElement('tr');
+                tr.className = 'habit-row transition';
+
+                let keysHtml = '';
+                daysList.forEach(d => {
+                    const isChecked = !!habit.history[d.iso];
+                    keysHtml += `
+                        <td class="py-2.5 px-1.5 text-center">
+                            <button type="button" onclick="toggleHabit(${habit.id}, '${d.iso}')" class="habit-key ${isChecked ? 'checked' : ''}" title="${d.label}">
+                                <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+                            </button>
+                        </td>
+                    `;
+                });
+
+                tr.innerHTML = `
+                    <td class="py-3 px-2 font-bold ink-main">${escapeHtml(habit.name)}</td>
+                    ${keysHtml}
+                    <td class="py-3 px-2 text-center">
+                        <span class="font-mono-timer inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-bold ${streak > 0 ? 'badge-butter' : 'bg-soft border border-retro ink-soft'}">
+                            ${streak}d
+                        </span>
+                    </td>
+                    <td class="py-3 px-2 text-right">
+                        <button onclick="deleteHabit(${habit.id})" class="ink-soft hover:opacity-80 p-1 transition" title="Excluir hábito">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            lucide.createIcons();
+        }
+
+        function renderYearlyHeatmap() {
+            const gridContainer = document.getElementById('heatmapGrid');
+            const monthsContainer = document.getElementById('heatmapMonths');
+            gridContainer.innerHTML = '';
+            monthsContainer.innerHTML = '';
+
+            const today = new Date();
+            const totalHabits = habits.length;
+            let yearlyCompletedCount = 0;
+
+            const startDate = new Date(today);
+            startDate.setDate(today.getDate() - 364);
+            startDate.setDate(startDate.getDate() - startDate.getDay());
+
+            let currentDate = new Date(startDate);
+            let lastMonth = -1;
+
+            for (let week = 0; week < 53; week++) {
+                const weekCol = document.createElement('div');
+                weekCol.className = 'grid grid-rows-7 gap-[3px]';
+
+                const monthOfFirstDay = currentDate.getMonth();
+                const monthLabel = document.createElement('div');
+                monthLabel.style.width = '15px';
+                if (monthOfFirstDay !== lastMonth && currentDate <= today) {
+                    monthLabel.innerText = MONTH_ABBR[monthOfFirstDay].replace('.', '');
+                    lastMonth = monthOfFirstDay;
+                }
+                monthsContainer.appendChild(monthLabel);
+
+                for (let day = 0; day < 7; day++) {
+                    const cell = document.createElement('div');
+                    const iso = formatLocalIso(currentDate);
+
+                    if (currentDate > today) {
+                        cell.className = 'w-3 h-3 rounded-sm bg-transparent';
+                    } else {
+                        let completed = 0;
+                        habits.forEach(h => {
+                            if (h.history[iso]) { completed++; yearlyCompletedCount++; }
+                        });
+
+                        const pct = totalHabits > 0 ? (completed / totalHabits) : 0;
+                        let levelClass = 'hm-0';
+                        if (pct > 0 && pct <= 0.25) levelClass = 'hm-1';
+                        else if (pct > 0.25 && pct <= 0.50) levelClass = 'hm-2';
+                        else if (pct > 0.50 && pct <= 0.75) levelClass = 'hm-3';
+                        else if (pct > 0.75) levelClass = 'hm-4';
+
+                        cell.className = `w-3 h-3 rounded-sm ${levelClass} transition hover:scale-125 cursor-pointer`;
+                        cell.title = `${currentDate.toLocaleDateString('pt-BR')}: ${completed}/${totalHabits} (${Math.round(pct * 100)}%)`;
+                    }
+
+                    weekCol.appendChild(cell);
+                    currentDate.setDate(currentDate.getDate() + 1);
+                }
+                gridContainer.appendChild(weekCol);
+            }
+
+            document.getElementById('yearlyTotal').innerText = yearlyCompletedCount;
+        }
+
+        function updateHabitsStatsAndChart(forceRebuild = false) {
+            const pal = getChartPalette();
+            const totalHabits = habits.length;
+            let todayCompleted = 0;
+            let maxStreak = 0;
+            const dailyPercentages = [];
+
+            daysList.forEach(d => {
+                let completedOnDay = 0;
+                habits.forEach(h => { if (h.history[d.iso]) completedOnDay++; });
+                const pct = totalHabits > 0 ? Math.round((completedOnDay / totalHabits) * 100) : 0;
+                dailyPercentages.push(pct);
+                if (d.isToday) todayCompleted = pct;
+            });
+
+            habits.forEach(h => {
+                const s = calculateHabitStreak(h.history);
+                if (s > maxStreak) maxStreak = s;
+            });
+
+            document.getElementById('todayProgress').innerText = `${todayCompleted}%`;
+            document.getElementById('bestStreak').innerText = `${maxStreak} ${maxStreak === 1 ? 'dia' : 'dias'}`;
+
+            const ctx = document.getElementById('weeklyChart').getContext('2d');
+            const labels = daysList.map(d => d.label.split(' ')[0]);
+
+            if (weeklyHabitChart && !forceRebuild) {
+                weeklyHabitChart.data.datasets[0].data = dailyPercentages;
+                weeklyHabitChart.update();
+            } else {
+                if (weeklyHabitChart) weeklyHabitChart.destroy();
+                weeklyHabitChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels,
+                        datasets: [{
+                            label: 'Conclusão (%)',
+                            data: dailyPercentages,
+                            borderColor: pal.habitLine,
+                            backgroundColor: pal.habitFill,
+                            borderWidth: 3,
+                            pointBackgroundColor: pal.barToday,
+                            pointBorderColor: pal.donutBorder,
+                            pointBorderWidth: 2,
+                            pointRadius: 5,
+                            fill: true,
+                            tension: 0.3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: pal.tooltipBg,
+                                titleColor: pal.tooltipText,
+                                bodyColor: pal.tooltipText,
+                                callbacks: { label: c => ` ${c.parsed.y}% concluído` }
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, max: 100, grid: { color: pal.grid }, ticks: { color: pal.tick, font: { family: 'JetBrains Mono', size: 11 }, callback: v => v + '%' } },
+                            x: { grid: { display: false }, ticks: { color: pal.tick, font: { family: 'JetBrains Mono', size: 11 } } }
+                        }
+                    }
+                });
+            }
+            renderYearlyHeatmap();
+        }
+
+        window.toggleHabit = function(id, dateIso) {
+            const habit = habits.find(h => h.id === id);
+            if (habit) {
+                habit.history[dateIso] = !habit.history[dateIso];
+                saveHabits();
+                renderHabits();
+                updateHabitsStatsAndChart();
+            }
+        };
+
+        window.deleteHabit = function(id) {
+            habits = habits.filter(h => h.id !== id);
+            saveHabits();
+            renderHabits();
+            updateHabitsStatsAndChart();
+        };
+
+        document.getElementById('addHabitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const input = document.getElementById('newHabitInput');
+            const name = input.value.trim();
+            if (name) {
+                habits.push({ id: Date.now(), name, history: {} });
+                input.value = '';
+                saveHabits();
+                renderHabits();
+                updateHabitsStatsAndChart();
+            }
+        });
+
+        // ==========================================================
+        // BACKUP (EXPORTAR & IMPORTAR JSON)
+        // ==========================================================
+        window.exportBackup = function() {
+            const blob = new Blob([JSON.stringify(buildSyncPayload(), null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-central-${getTodayIso()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        };
+
+        window.importBackup = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.habits) habits = data.habits;
+                    if (data.subjects) subjects = data.subjects;
+                    if (data.studyLogs) studyLogs = data.studyLogs;
+                    if (data.dailyGoalMinutes) dailyGoalMinutes = data.dailyGoalMinutes;
+                    if (data.mapBaseColor) mapBaseColor = data.mapBaseColor;
+                    if (data.theme) {
+                        currentTheme = data.theme;
+                        localStorage.setItem('retro_theme_v1', currentTheme);
+                    }
+                    saveLocalOnly();
+                    if (currentUser) pushToCloudNow();
+                    applyThemeUI(false);
+                    renderHabits();
+                    updateHabitsStatsAndChart(true);
+                    renderYptAll();
+                    alert('Backup importado e sincronizado com sucesso!');
+                } catch (err) {
+                    alert('Arquivo de backup inválido.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        };
+
+        // ==========================================================
+        // INICIALIZAÇÃO
+        // ==========================================================
+        applyThemeUI(false);
+        setTimerMode('stopwatch');
+        setStudyChartPeriod('daily');
+        renderHabitsHeader();
+        renderHabits();
+        updateHabitsStatsAndChart(true);
+        renderYptAll();
+        switchTab(currentTab);
+        lucide.createIcons();
+    </script>
+</body>
+</html>
